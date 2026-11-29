@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:34:05 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/29 14:26:06 by jayam            ###   ########.fr       */
+/*   Updated: 2026/11/29 20:11:31 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ typedef struct s_element
 	int	value;
 	/** The normalized number of the inputs*/
 	int	rank;
-
 }	t_element;
 
 /**
@@ -99,6 +98,9 @@ void	ft_bench(t_config *cfg);
 double	ft_disorder(t_stack *stack_a);
 void	ft_error(void);
 int		ft_flags(char *argv[], t_data *data);
+void	ft_sa(t_data *data);
+void	ft_sb(t_data *data);
+void	ft_ss(t_data *data);
 int		get_size_from_params(char *argv[]);
 t_data	*init_data(int size_of_stack);
 int		init_stacks(int size_of_stack, t_data *data);
