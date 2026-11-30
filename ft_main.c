@@ -20,8 +20,8 @@ int	main(int argc, char *argv[])
 	i = 1;
 	if (argc == 1)
 		return (0);
-	// get_size_from_params 
-	data = init_data(get_size_from_params(argv));
+	data = init_data(get_size_from_arg(argv));
+	parse_arg(data, argv);
 	// data->cfg->strategy = ADAPTIVE;
 	// while (argv[i] != NULL)
 	// {
@@ -29,6 +29,8 @@ int	main(int argc, char *argv[])
 	// 	if (argv[i] == NULL)
 	// 		ft_error();
 	// }
+	if (data->cfg->bench_mode)
+		ft_bench(data->cfg);
 	free_data(data);
 	return (0);
 }
