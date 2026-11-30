@@ -17,8 +17,8 @@ static int	ex_strncmp(char *argv, char *str)
 	int	len;
 
 	len = ft_strlen(str);
-	return (ft_strncmp(argv, str, len) == 0 &&
-	(argv[len] == ' ' || argv[len] == '\0'));
+	return (ft_strncmp(argv, str, len) == 0
+		&& (argv[len] == ' ' || argv[len] == '\0'));
 }
 
 static void	ft_strat(char *argv, t_config *cfg)
@@ -98,5 +98,4 @@ void	parse_arg(t_data *data, char *argv[])
 			}
 		}
 	}
-
 }

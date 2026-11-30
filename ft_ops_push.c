@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
+// Todo: fix ft_push
 static void	ft_push(t_stack *src, t_stack *dst)
 {
-	// To be fixed
 	dst->head = (dst->head - 1 + dst->cap) % dst->cap;
 	src->head = (src->head + 1) % src->cap;
 	dst->size += 1;
