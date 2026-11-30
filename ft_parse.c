@@ -21,29 +21,26 @@ static int	ex_strncmp(char *argv, char *str)
 		&& (argv[len] == ' ' || argv[len] == '\0'));
 }
 
-static void	ft_strat(char *argv, t_config *cfg)
+static void	ft_strat(char *argv, t_data *data)
 {
 	if (ex_strncmp(argv, "--simple"))
-		cfg->strategy = SIMPLE;
+		data->cfg->strategy = SIMPLE;
 	else if (ex_strncmp(argv, "--medium"))
-		cfg->strategy = MEDIUM;
+		data->cfg->strategy = MEDIUM;
 	else if (ex_strncmp(argv, "--complex"))
-		cfg->strategy = COMPLEX;
+		data->cfg->strategy = COMPLEX;
 	else if (ex_strncmp(argv, "--adaptive"))
-		cfg->strategy = ADAPTIVE;
+		data->cfg->strategy = ADAPTIVE;
 	else
-		ft_error();
+		free_error(data);
 }
 
 void	ft_flags(char *argv, t_data *data)
 {
-	t_config	*cfg;
-
-	cfg = data->cfg;
-	if (ft_strncmp(argv, "--bench", 8) == 0)
-		cfg->bench_mode = 1;
+	if (ex_strncmp(argv, "--bench"))
+		data->cfg->bench_mode = 1;
 	else
-		ft_strat(argv, cfg);
+		ft_strat(argv, data);
 }
 
 /**
@@ -57,13 +54,25 @@ void	ft_flags(char *argv, t_data *data)
  */
 void	add_to_stack_data(char *str, t_data *data)
 {
-	int	num;
+	int			num;
+	int			i;
+	t_stack		*stack;
+	t_element	*values;
 
 	if (checkoverflow(str))
-		ft_error();
+		free_error(data);
 	num = ft_atoi(str);
-	ft_printf("%d\n", num);
-	(void) data;
+	stack = data->stack_a;
+	values = stack->values;
+	i = 0;
+	while (i < stack->size)
+	{
+		if (values[i].value == num)
+			free_error(data);
+		i++;
+	}
+	values[i].value = num;
+	stack->size += 1;
 }
 
 /**

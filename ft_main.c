@@ -14,8 +14,8 @@
 
 // Outline
 // 1. Flag parsing[]
-// 2. Count, allocate[], and initialize stacks[]
-// 3. Validate data, populate stack and assign ranks[]
+// 2. Count[], allocate[], and initialize stacks[]
+// 3. Validate data[], populate stack[] and assign ranks[]
 // 4. Initial disorder calculation[]
 // 5. Strategy selection <- and execution
 // - Default strategy is adaptive
