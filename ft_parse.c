@@ -12,95 +12,99 @@
 
 #include "push_swap.h"
 
-static void	ft_strat(char *argv, t_config *cfg, int *strat_set)
+static int	ex_strncmp(char *argv, char *str)
 {
-	if (ft_strncmp(argv, "--simple", 9) == 0)
-		cfg->strategy = SIMPLE;
-	else if (ft_strncmp(argv, "--medium", 9) == 0)
-		cfg->strategy = MEDIUM;
-	else if (ft_strncmp(argv, "--complex", 10) == 0)
-		cfg->strategy = COMPLEX;
-	else if (ft_strncmp(argv, "--adaptive", 11) == 0)
-		cfg->strategy = ADAPTIVE;
+	int	len;
+
+	len = ft_strlen(str);
+	return (ft_strncmp(argv, str, len) == 0
+		&& (argv[len] == ' ' || argv[len] == '\0'));
+}
+
+static void	ft_strat(char *argv, t_data *data)
+{
+	if (ex_strncmp(argv, "--simple"))
+		data->cfg->strategy = SIMPLE;
+	else if (ex_strncmp(argv, "--medium"))
+		data->cfg->strategy = MEDIUM;
+	else if (ex_strncmp(argv, "--complex"))
+		data->cfg->strategy = COMPLEX;
+	else if (ex_strncmp(argv, "--adaptive"))
+		data->cfg->strategy = ADAPTIVE;
 	else
-		ft_error();
-	*strat_set = 1;
+		free_error(data);
 }
 
-int	ft_flags(char *argv[], t_data *data)
+void	ft_flags(char *argv, t_data *data)
 {
-	int	i;
-	int	strat_set;
-	t_config	*cfg;
-
-	i = 1;
-	strat_set = 0;
-	cfg = data->cfg;
-	while (argv[i] && ft_strncmp(argv[i], "--", 2) == 0)
-	{
-		if (ft_strncmp(argv[i], "--bench", 8) == 0)
-			cfg->bench_mode = 1;
-		else if (strat_set == 0)
-			ft_strat(argv[i], cfg, &strat_set);
-		else
-			free_error(data);
-		i++;
-	}
-	return (i);
-}
-
-int	check_is_digit(char *str)
-{
-	int	i;
-	int	j;
-	int count;
-
-	i = 0;
-	count = 0;
-	while (str[i])
-	{
-		while (str[i] == ' ')
-			i++;
-		j = i;
-		while (str[i] && str[i] != ' ')
-		{
-			if (i == j && (str[j] == '-' || ft_isdigit(str[i])))
-				i++;
-			else if (ft_isdigit(str[i]))
-				i++;
-			else
-				return (-1);
-		}
-		count++;
-	}
-	return (count);
+	if (ex_strncmp(argv, "--bench"))
+		data->cfg->bench_mode = 1;
+	else
+		ft_strat(argv, data);
 }
 
 /**
- * @brief Frees the data structure of the program.
+ * @brief Add number to stack A
  *
- * Frees the given data structure and all elements within stack a, stack b
- * and the configurations set for the program.
+ * Puts numbers into the stack
+ * 
+ *
+ * @param str  The number to add to stack in ascii
+ * @param data  The data of the entire program.
+ */
+void	add_to_stack_data(char *str, t_data *data)
+{
+	int			num;
+	int			i;
+	t_stack		*stack;
+	t_element	*values;
+
+	if (checkoverflow(str))
+		free_error(data);
+	num = ft_atoi(str);
+	stack = data->stack_a;
+	values = stack->values;
+	i = 0;
+	while (i < stack->size)
+	{
+		if (values[i].value == num)
+			free_error(data);
+		i++;
+	}
+	values[i].value = num;
+	stack->size += 1;
+}
+
+/**
+ * @brief Parses arugment data into data structure
+ *
+ * Puts numbers into the stack, assign flags and checks for duplicates
+ * 
  *
  * @param data  The data of the entire program.
  */
-int	get_size_from_params(char *argv[])
+void	parse_arg(t_data *data, char *argv[])
 {
 	char	*str;
-	int		count;
-	int		result;
+	int		len;
 
-	count = 0;
-	argv++;
-	while (*argv)
+	(void) data;
+	while (*++argv)
 	{
 		str = *argv;
-		result = check_is_digit(str);
-		if (result < 0)
-			ft_error();
-		count += result;
-		argv++;
+		while (*str)
+		{
+			if (*str == ' ')
+				str++;
+			else
+			{
+				len = token_len(str);
+				if (ft_strncmp(str, "--", 2) == 0)
+					ft_flags(str, data);
+				else
+					add_to_stack_data(str, data);
+				str += len;
+			}
+		}
 	}
-	ft_printf("%d\n", count);
-	return (count);
 }

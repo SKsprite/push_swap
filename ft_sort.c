@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:54:56 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/30 18:51:25 by jayam            ###   ########.fr       */
+/*   Updated: 2026/11/30 18:55:53 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,12 @@ void	ft_simple(t_data *data)
 
 void	ft_medium(t_data *data)
 {
+	(void) data;
 }
 
 void	ft_complex(t_data *data)
 {
+	(void) data;
 }
 
 void	ft_adaptive(t_data *data)

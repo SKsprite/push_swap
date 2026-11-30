@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:34:05 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/30 14:53:00 by jayam            ###   ########.fr       */
+/*   Updated: 2026/11/30 18:56:10 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,13 +97,16 @@ void	ft_adaptive(t_data *data);
 void	ft_bench(t_config *cfg);
 double	ft_disorder(t_stack *stack_a);
 void	ft_error(void);
-int		ft_flags(char *argv[], t_data *data);
+void	ft_flags(char *argv, t_data *data);
 void	ft_sa(t_data *data);
 void	ft_sb(t_data *data);
 void	ft_ss(t_data *data);
 void	ft_pa(t_data *data);
 void	ft_pb(t_data *data);
-int		get_size_from_params(char *argv[]);
+int		get_size_from_arg(char *argv[]);
+void	parse_arg(t_data *data, char *argv[]);
+int		token_len(char *str);
+int		checkoverflow(char *str);
 t_data	*init_data(int size_of_stack);
 int		init_stacks(int size_of_stack, t_data *data);
 void	normalize_rank(t_data *data);

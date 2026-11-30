@@ -24,7 +24,7 @@
 int	init_stacks(int size_of_stack, t_data *data)
 {
 	data->stack_a->cap = size_of_stack;
-	data->stack_a->size = size_of_stack;
+	data->stack_a->size = 0;
 	data->stack_a->head = -1;
 	data->stack_a->values = ft_calloc(sizeof(t_element), size_of_stack);
 	data->stack_b->cap = size_of_stack;
@@ -59,5 +59,6 @@ t_data	*init_data(int size_of_stack)
 	data->cfg = malloc(sizeof(t_config));
 	if (!data->cfg)
 		return (free_stack(data), free(data), NULL);
+	ft_bzero(data->cfg, sizeof(t_config));
 	return (data);
 }
