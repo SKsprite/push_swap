@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/29 20:43:10 by jayam            ###   ########.fr       */
+/*   Updated: 2026/11/30 18:52:44 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,3 +42,8 @@ int	main(int argc, char *argv[])
 // - Default strategy is adaptive
 // - How can an array indexed by enum be used to track operation counters?
 // 6. Benchmark report[] and cleanup[]
+
+// QUESTIONS
+// Why arrays over linked lists implementation?
+// Why was rank stored after normalisation? Technically not needed for sorting
+// Why are two arrays vs one array used?

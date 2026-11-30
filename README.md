@@ -33,6 +33,11 @@ Available `Makefile` rules:
 - exit() in C:
 	- https://www.geeksforgeeks.org/cpp/exit-vs-_exit-c-cpp/
 	- https://www.geeksforgeeks.org/cpp/exit-codes-in-c-c-with-examples/
+- https://www.shiksha.com/online-courses/articles/data-structures-in-c-types-operations/
+- https://www.geeksforgeeks.org/c/learn-dsa-in-c/
+- https://www.geeksforgeeks.org/dsa/lmns-data-structures/
+- https://www.geeksforgeeks.org/dsa/introduction-and-array-implementation-of-queue/
+- https://www.geeksforgeeks.org/dsa/introduction-to-circular-queue/
 
 ### AI usage
 
@@ -50,12 +55,21 @@ Gemini was used for the following tasks:
 - Configuration of data structures used
 - Improvements for functions that handle flag parsing
 - Improvements for function that computes disorder
+- Modifications for printing of benchmark mode information
+- Assisting in writing swap and push operations
 
 ## Algorithms
 
+Factors taken into account for choosing an algorithm:
+1. Operation count complexity
+2. Adaptivity to input disorder
+3. Balance of push vs rotation on two stacks
+4. Performance benchmark margins (particularly for medium and complex strategies)
+5. Implementation clarity
+
 ### Simple algorithm
 
-
+Insertion sort was the simple algorithm adaptation selected. Apart from manageable implementation complexity for circular arrays, it also has good low-disorder adaptivity. For input sequence that has pre-existing order, the adaptation requires a lower operation count and scales down to O(n) moves.
 
 ### Medium algorithm
 
