@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:34:05 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/30 18:56:10 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:58:46 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,12 @@ void	ft_sb(t_data *data);
 void	ft_ss(t_data *data);
 void	ft_pa(t_data *data);
 void	ft_pb(t_data *data);
+void	ft_ra(t_data *data);
+void	ft_rb(t_data *data);
+void	ft_rra(t_data *data);
+void	ft_rrb(t_data *data);
+void	ft_rrr(t_data *data);
+void	ft_rr(t_data *data);
 int		get_size_from_arg(char *argv[]);
 void	parse_arg(t_data *data, char *argv[]);
 int		token_len(char *str);
