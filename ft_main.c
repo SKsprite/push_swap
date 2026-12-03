@@ -30,6 +30,8 @@ int	main(int argc, char *argv[])
 	data = init_data(get_size_from_arg(argv));
 	data->cfg->strategy = ADAPTIVE;
 	parse_arg(data, argv);
+	normalize_rank(data);
+	data->cfg->disorder = ft_disorder(data->stack_a);
 	ft_sort(data);
 	if (data->cfg->bench_mode)
 		ft_bench(data->cfg);

@@ -26,8 +26,8 @@ static int	ft_max_offset(t_stack *stack_b)
 		if (stack_b->values[(stack_b->head + offset) % stack_b->cap].rank
 			> max_rank)
 		{
-			max_rank = stack_b->values[(stack_b->head + offset) %
-				stack_b->cap].rank;
+			max_rank = stack_b->values[(stack_b->head + offset)
+				% stack_b->cap].rank;
 			max = offset;
 		}
 		offset++;

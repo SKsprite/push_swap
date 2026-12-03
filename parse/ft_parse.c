@@ -88,7 +88,6 @@ void	parse_arg(t_data *data, char *argv[])
 	char	*str;
 	int		len;
 
-	(void) data;
 	while (*++argv)
 	{
 		str = *argv;
@@ -107,4 +106,5 @@ void	parse_arg(t_data *data, char *argv[])
 			}
 		}
 	}
+	data->stack_a->head = 0;
 }

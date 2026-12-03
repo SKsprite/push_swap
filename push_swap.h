@@ -89,17 +89,22 @@ typedef struct s_data
 	t_config	*cfg;
 }	t_data;
 
-int		check_is_digit(char *str);
+// Sorting
+void	ft_adaptive(t_data *data);
+void	ft_algo_complex(t_data *data);
+void	ft_algo_medium(t_data *data);
+void	ft_algo_simple(t_data *data);
+void	med_push_b(t_data *data);
+
 void	free_data(t_data *data);
 void	free_error(t_data *data);
 void	free_stack(t_data *data);
-void	ft_adaptive(t_data *data);
-void	ft_algo_complex(t_data *data);
-void	ft_algo_simple(t_data *data);
 void	ft_bench(t_config *cfg);
 double	ft_disorder(t_stack *stack_a);
 void	ft_error(void);
 void	ft_flags(char *argv, t_data *data);
+
+// Operations
 void	ft_sa(t_data *data);
 void	ft_sb(t_data *data);
 void	ft_ss(t_data *data);
@@ -111,10 +116,15 @@ void	ft_rra(t_data *data);
 void	ft_rrb(t_data *data);
 void	ft_rrr(t_data *data);
 void	ft_rr(t_data *data);
+void	opt_rotate(t_data *data, int offset);
+
+// Parsing
 int		get_size_from_arg(char *argv[]);
 void	parse_arg(t_data *data, char *argv[]);
 int		token_len(char *str);
 int		checkoverflow(char *str);
+
+// Program
 t_data	*init_data(int size_of_stack);
 int		init_stacks(int size_of_stack, t_data *data);
 void	normalize_rank(t_data *data);

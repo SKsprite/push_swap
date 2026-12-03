@@ -12,17 +12,12 @@
 
 #include "push_swap.h"
 
-void	ft_medium(t_data *data)
-{
-	(void) data;
-}
-
 void	ft_adaptive(t_data *data)
 {
 	if (data->cfg->disorder < 0.2)
 		ft_algo_simple(data);
 	else if (data->cfg->disorder < 0.5)
-		ft_medium(data);
+		ft_algo_medium(data);
 	else
 		ft_algo_complex(data);
 }
@@ -34,7 +29,7 @@ void	ft_sort(t_data *data)
 	if (data->cfg->strategy == SIMPLE)
 		ft_algo_simple(data);
 	else if (data->cfg->strategy == MEDIUM)
-		ft_medium(data);
+		ft_algo_medium(data);
 	else if (data->cfg->strategy == COMPLEX)
 		ft_algo_complex(data);
 	else
