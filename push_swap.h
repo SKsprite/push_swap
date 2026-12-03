@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:34:05 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/01 13:58:46 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/03 13:36:12 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,8 @@ void	free_data(t_data *data);
 void	free_error(t_data *data);
 void	free_stack(t_data *data);
 void	ft_adaptive(t_data *data);
+void	ft_algo_complex(t_data *data);
+void	ft_algo_simple(t_data *data);
 void	ft_bench(t_config *cfg);
 double	ft_disorder(t_stack *stack_a);
 void	ft_error(void);
@@ -116,5 +118,6 @@ int		checkoverflow(char *str);
 t_data	*init_data(int size_of_stack);
 int		init_stacks(int size_of_stack, t_data *data);
 void	normalize_rank(t_data *data);
+void	ft_sort(t_data *data);
 
 #endif

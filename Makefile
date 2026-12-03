@@ -10,6 +10,12 @@ RM			= rm -f
 
 SRCS		= \
 			ft_main.c \
+			algo/ft_algo_complex.c \
+			algo/ft_algo_simple.c \
+			ops/ft_ops_push.c \
+			ops/ft_ops_revrotate.c \
+			ops/ft_ops_rotate.c \
+			ops/ft_ops_swap.c \
 			parse/ft_bench.c \
 			parse/ft_error.c \
 			parse/ft_initialize.c \

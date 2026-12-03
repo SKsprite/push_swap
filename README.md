@@ -38,6 +38,10 @@ Available `Makefile` rules:
 - https://www.geeksforgeeks.org/dsa/lmns-data-structures/
 - https://www.geeksforgeeks.org/dsa/introduction-and-array-implementation-of-queue/
 - https://www.geeksforgeeks.org/dsa/introduction-to-circular-queue/
+- https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/
+- https://www.programiz.com/dsa/radix-sort
+- https://www.tutorialspoint.com/data_structures_algorithms/radix_sort_algorithm.htm
+- https://www.programiz.com/dsa/counting-sort
 
 ### AI usage
 
@@ -50,13 +54,15 @@ Gemini was used for the following tasks:
 - Provision of online resources on Big-O notation
 - Evaluation on ideas of current project outline
 - Differences between command-line arguments and standard input for passing arguments
-- Explanation for split- and multi- argument parsing
+- Explanation for split/multi-argument parsing
 - Considerations to make during validation (Incremental vs Batch)
 - Configuration of data structures used
 - Improvements for functions that handle flag parsing
 - Improvements for function that computes disorder
 - Modifications for printing of benchmark mode information
-- Assisting in writing swap and push operations
+- Assisted in functions for operations
+- Suggestions on how to integrate simple algorithm adaptation with operations
+- Explanation of complex algorithms and assistance on integrating with operations
 
 ## Algorithms
 
@@ -75,16 +81,29 @@ Insertion sort was the simple algorithm adaptation selected. Apart from manageab
 
 ### Complex algorithm
 
+Radix sort (Least Significant Digit (LSD)) was the complex algorithm adaptation selected. It meets the benchmark thresholds reliably and can be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner.
+
 ### Custom adaptive algorithm (learner's design)
 
 ## Technical choices
 
-1. Enumeration type defines possible strategies as integer constants (SIMPLE = 0, MEDIUM = 1,
-COMPLEX = 2, ADAPTIVE = 3). This improves code readability instead of using magic numbers.
+1. Enumeration type defines possible strategies as integer constants (SIMPLE = 0, MEDIUM = 1, COMPLEX = 2, ADAPTIVE = 3). This improves code readability instead of using magic numbers.
 2. Validation of flags and list of integers as command-line arguments are first done before stack construction. This architectural choice would prevent invalid states early on in the program.
-3. For the data structure, a circular array is used.
+3. For the data structure, a double-ended queue (deque) is modeled using a circular array (implemented through `t_stack` and `t_element` using a wrap-around index arithmetic). The reason why arrays was chosen over linked lists was due to preference that it was easier to visualize. Furthermore, the memory cleanup for arrays was simpler compared to linked lists.
+4. Having two separate circular arrays within `t_data`, manipulates two independent stacks simultaneously allowing operations to be implemented simply.
+5. `t_config` is a configuration state struct which stores information such as strategy chosen, disorder, and operation counters. This allows configuration data to be accessed throughout the program without using global variables.
 
-## Authors
+## Authors' contributions
 
 - Stanley Koh (stkoh)
+	- Integer parsing
+	- Stack initialization and allocation
+	- Validation of data and populating stacks
+	- Assigning ranks to data parsed through normalization
+	- Medium & complex algorithms
 - Jarel Yam (jayam)
+	- Flag parsing
+	- Disorder metric calculation
+	- Operations for sorting
+	- Simple & complex algorithms
+	- Benchmark reporting
