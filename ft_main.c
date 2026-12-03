@@ -23,10 +23,10 @@
 // 6. Benchmark report[] and cleanup[] 
 int	main(int argc, char *argv[])
 {
-	int			i;
+	// int			i;
 	t_data		*data;
 
-	i = 1;
+	// i = 1;
 	if (argc == 1)
 		return (0);
 	data = init_data(get_size_from_arg(argv));

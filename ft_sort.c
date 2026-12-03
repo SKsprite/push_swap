@@ -14,9 +14,9 @@
 
 /**
  * @brief Insertion sort adaption
- * 
+ *
  * Sorts the data structure based on insertion sort algorithm.
- * 
+ *
  * @param data  The data that was parsed and stored in t_data
  */
 void	ft_simple(t_data *data)

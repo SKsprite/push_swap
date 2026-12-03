@@ -8,13 +8,15 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 
 RM			= rm -f
 
-SRCS		= ft_initialize.c \
-			ft_error.c \
+SRCS		= \
 			ft_main.c \
-			ft_parse.c \
-			ft_parse_arg.c \
+			parse/ft_bench.c \
+			parse/ft_error.c \
+			parse/ft_initialize.c \
+			parse/ft_normalize_rank.c \
+			parse/ft_parse_arg.c \
+			parse/ft_parse.c \
 			ft_utils.c \
-			ft_bench.c \
 			ft_sort.c
 
 OBJS		= $(SRCS:.c=.o)
