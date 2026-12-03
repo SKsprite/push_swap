@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:26:19 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/03 10:45:31 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/03 13:45:17 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ void	ft_algo_simple(t_data *data)
 {
 	int	key;
 
-	if (!data || data->stack_a->size < 2)
+	if (!data || !data->stack_a || !data->stack_b || data->stack_a->size < 2)
 		return ;
 	key = 0;
 	ft_pb(data);

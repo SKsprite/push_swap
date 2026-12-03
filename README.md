@@ -39,6 +39,9 @@ Available `Makefile` rules:
 - https://www.geeksforgeeks.org/dsa/introduction-and-array-implementation-of-queue/
 - https://www.geeksforgeeks.org/dsa/introduction-to-circular-queue/
 - https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/
+- https://www.programiz.com/dsa/radix-sort
+- https://www.tutorialspoint.com/data_structures_algorithms/radix_sort_algorithm.htm
+- https://www.programiz.com/dsa/counting-sort
 
 ### AI usage
 
@@ -59,6 +62,7 @@ Gemini was used for the following tasks:
 - Modifications for printing of benchmark mode information
 - Assisted in functions for operations
 - Suggestions on how to integrate simple algorithm adaptation with operations
+- Explanation of complex algorithms and assistance on integrating with operations
 
 ## Algorithms
 
@@ -76,6 +80,8 @@ Insertion sort was the simple algorithm adaptation selected. Apart from manageab
 ### Medium algorithm
 
 ### Complex algorithm
+
+Radix sort (Least Significant Digit (LSD)) was the complex algorithm adaptation selected. It meets the benchmark thresholds reliably and can be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner.
 
 ### Custom adaptive algorithm (learner's design)
 

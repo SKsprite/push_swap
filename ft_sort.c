@@ -6,18 +6,13 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:54:56 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/01 17:39:04 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/03 10:50:02 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 void	ft_medium(t_data *data)
-{
-	(void) data;
-}
-
-void	ft_complex(t_data *data)
 {
 	(void) data;
 }
