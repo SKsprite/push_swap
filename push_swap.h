@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:34:05 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/01 13:58:46 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/03 10:46:34 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ void	free_data(t_data *data);
 void	free_error(t_data *data);
 void	free_stack(t_data *data);
 void	ft_adaptive(t_data *data);
+void	ft_algo_simple(t_data *data);
 void	ft_bench(t_config *cfg);
 double	ft_disorder(t_stack *stack_a);
 void	ft_error(void);
