@@ -12,22 +12,21 @@ SRCS		= \
 			ft_main.c \
 			algo/ft_algo_complex.c \
 			algo/ft_algo_medium.c \
-			algo/ft_algo_med_utils.c \
 			algo/ft_algo_simple.c \
+			algo/ft_algo_utils.c \
 			ops/ft_ops_push.c \
 			ops/ft_ops_revrotate.c \
 			ops/ft_ops_rotate.c \
 			ops/ft_ops_swap.c \
-			ops/ft_opt_rotate.c \
 			parse/ft_bench.c \
 			parse/ft_error.c \
 			parse/ft_initialize.c \
 			parse/ft_normalize_rank.c \
 			parse/ft_parse_arg.c \
 			parse/ft_parse.c \
-			ft_utils.c \
+			ft_disorder.c \
 			ft_sort.c \
-			ft_disorder.c
+			ft_utils.c
 
 OBJS		= $(SRCS:.c=.o)
 

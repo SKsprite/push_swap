@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:34:05 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/03 13:36:12 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/04 21:29:38 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,8 @@ void	ft_adaptive(t_data *data);
 void	ft_algo_complex(t_data *data);
 void	ft_algo_medium(t_data *data);
 void	ft_algo_simple(t_data *data);
-void	med_push_b(t_data *data);
+int		ft_max_offset(t_stack *stack_b);
+void	ft_rotation(t_data *data, int offset);
 
 void	free_data(t_data *data);
 void	free_error(t_data *data);
@@ -116,7 +117,6 @@ void	ft_rra(t_data *data);
 void	ft_rrb(t_data *data);
 void	ft_rrr(t_data *data);
 void	ft_rr(t_data *data);
-void	opt_rotate(t_data *data, int offset);
 
 // Parsing
 int		get_size_from_arg(char *argv[]);

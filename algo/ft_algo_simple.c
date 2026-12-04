@@ -6,34 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:26:19 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/03 13:45:17 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/04 21:26:27 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-static int	ft_max_offset(t_stack *stack_b)
-{
-	int	max;
-	int	offset;
-	int	max_rank;
-
-	max = 0;
-	offset = 0;
-	max_rank = stack_b->values[stack_b->head].rank;
-	while (offset < stack_b->size)
-	{
-		if (stack_b->values[(stack_b->head + offset) % stack_b->cap].rank
-			> max_rank)
-		{
-			max_rank = stack_b->values[(stack_b->head + offset)
-				% stack_b->cap].rank;
-			max = offset;
-		}
-		offset++;
-	}
-	return (max);
-}
 
 static int	ft_insert_offset(t_stack *stack_b, int key)
 {
@@ -53,27 +30,6 @@ static int	ft_insert_offset(t_stack *stack_b, int key)
 		offset++;
 	}
 	return (ft_max_offset(stack_b));
-}
-
-static void	ft_rotation(t_data *data, int offset)
-{
-	if (offset <= data->stack_b->size / 2)
-	{
-		while (offset > 0)
-		{
-			ft_rb(data);
-			offset--;
-		}
-	}
-	else
-	{
-		offset = data->stack_b->size - offset;
-		while (offset > 0)
-		{
-			ft_rrb(data);
-			offset--;
-		}
-	}
 }
 
 /**

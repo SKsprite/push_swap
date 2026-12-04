@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_algo_medium.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stkoh <stkoh@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:17:21 by stkoh             #+#    #+#             */
-/*   Updated: 2026/12/03 19:28:22 by coder            ###   ########.fr       */
+/*   Updated: 2026/12/04 21:25:21 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,27 +49,54 @@
 		push largest element to A
 ***/
 
-static int	ft_max_offset(t_stack *stack_b)
+static int	ft_sqrt(int n)
 {
-	int	max;
-	int	offset;
-	int	max_rank;
+	int	i;
 
-	max = 0;
-	offset = 0;
-	max_rank = stack_b->values[stack_b->head].rank;
-	while (offset < stack_b->size)
+	i = 0;
+	while (i * i < n)
+		i++;
+	return (i);
+}
+
+static int	check_in_chunk(t_data *data, int current_chunk, int chunk_size)
+{
+	int			head;
+	t_element	*value_a;
+
+	value_a = data->stack_a->values;
+	head = data->stack_a->head;
+	return (value_a[head].rank >= current_chunk * chunk_size
+		&& value_a[head].rank < (current_chunk + 1) * chunk_size);
+}
+
+static void	med_push_b(t_data *data)
+{
+	int			chunk_size;
+	int			number_of_chunks;
+	int			current_chunk;
+	int			elements_to_inspect;
+
+	chunk_size = ft_sqrt(data->stack_a->size);
+	number_of_chunks = data->stack_a->size / chunk_size
+		+ (data->stack_a->size % chunk_size != 0);
+	current_chunk = -1;
+	while (++current_chunk < number_of_chunks)
 	{
-		if (stack_b->values[(stack_b->head + offset) % stack_b->cap].rank
-			> max_rank)
+		elements_to_inspect = data->stack_a->size + 1;
+		while (--elements_to_inspect > 0)
 		{
-			max_rank = stack_b->values[(stack_b->head + offset)
-				% stack_b->cap].rank;
-			max = offset;
+			if (check_in_chunk(data, current_chunk, chunk_size))
+			{
+				ft_pb(data);
+				if (data->stack_b->values[data->stack_b->head].rank
+					< current_chunk * chunk_size + chunk_size / 2)
+					ft_rb(data);
+			}
+			else
+				ft_ra(data);
 		}
-		offset++;
 	}
-	return (max);
 }
 
 static void	med_push_a(t_data *data)
