@@ -11,10 +11,10 @@
 A `Makefile` compiles all source C files using `cc` with the required flags.
 
 Available `Makefile` rules:
-- `make` or `make all`: Source files are compiled
+- `make` or `make all`: Source files are compiled where the `push_swap` program is generated at the root directory.
 - `make clean`: Removes all generated object (`.o`) files.
 - `make fclean`: Removes all generated object (`.o`) files.
-- `make re`: Executes `fclean` before running `all`.
+- `make re`: Executes `fclean` before running `all` to rebuild `push_swap`.
 
 ## Resources
 
@@ -47,7 +47,7 @@ Available `Makefile` rules:
 
 Claude was used for the following tasks:
 
-- 
+- (To be added)
 
 Gemini was used for the following tasks:
 
@@ -66,6 +66,8 @@ Gemini was used for the following tasks:
 
 ## Algorithms
 
+(Remove)
+
 Factors taken into account for choosing an algorithm:
 1. Operation count complexity
 2. Adaptivity to input disorder
@@ -75,15 +77,29 @@ Factors taken into account for choosing an algorithm:
 
 ### Simple algorithm
 
-Insertion sort was the simple algorithm adaptation selected. Apart from manageable implementation complexity for circular arrays, it also has good low-disorder adaptivity. For input sequence that has pre-existing order, the adaptation requires a lower operation count and scales down to O(n) moves.
+For the simple algorithm sorting strategy, insertion sort adaptation was implemented. Apart from manageable implementation complexity for circular arrays, it also has good low-disorder adaptivity. For input sequence that has pre-existing order, the adaptation requires a lower operation count and scales down to O(n) moves.
+
+Insertion sort iteratively inserts an element of an unsorted list and into the correct position of a sorted list. The adaptatiion utilizes two separate circular arrays in `t_data`, one circular array (`stack_a`) functions as the unsorted list while the other (`stack_b`) functions as the sorted list. The top of `stack_a` is compared with the elements in `stack_b` before being placed in the correct position.
 
 ### Medium algorithm
 
+For the medium algorithm sorting strategy, chunk-based sorting was implemented. (Justify)
+
+(Explain)
+
 ### Complex algorithm
 
-Radix sort (Least Significant Digit (LSD)) was the complex algorithm adaptation selected. It meets the benchmark thresholds reliably and can be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner.
+For the complex algorithm sorting strategy, radix sort adaptation (Least Significant Digit (LSD)) was implemented. It meets the benchmark thresholds reliably and could be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner.
+
+Radix sort (LSD) starts sorting from the least significant digit of input elements. The process is repeated until all digits of the input elements have been sorted. The adaptation uses one circular array `stack_a` to hold the input elements, and the other circular array `stack_b` to sort a specific digit.
 
 ### Custom adaptive algorithm (learner's design)
+
+(Incomplete)
+
+1. Rationale for thresholds
+2. Internal techniques used in each regime
+3. Brief complexity argument (upper bounds) for time and space
 
 ## Technical choices
 
@@ -92,6 +108,13 @@ Radix sort (Least Significant Digit (LSD)) was the complex algorithm adaptation 
 3. For the data structure, a double-ended queue (deque) is modeled using a circular array (implemented through `t_stack` and `t_element` using a wrap-around index arithmetic). The reason why arrays was chosen over linked lists was due to preference that it was easier to visualize. Furthermore, the memory cleanup for arrays was simpler compared to linked lists.
 4. Having two separate circular arrays within `t_data`, manipulates two independent stacks simultaneously allowing operations to be implemented simply.
 5. `t_config` is a configuration state struct which stores information such as strategy chosen, disorder, and operation counters. This allows configuration data to be accessed throughout the program without using global variables.
+
+## Feature list
+
+- Strategy selector flags will work anywhere within parameters. It can be stated before, in between, or after the list of integers to be sorted.
+- Repetition of flags are allowed:
+	- Bench flag can be stated multiple times.
+	- When multiple different strategy selector flags are stated, the final strategy selector flag will be taken as the strategy selected.
 
 ## Authors' contributions
 

@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/03 14:03:05 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/04 16:16:28 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,3 +38,25 @@ int	main(int argc, char *argv[])
 	free_data(data);
 	return (0);
 }
+
+// TO-DO
+// Refactor code (shared function between simple and medium); combine max
+// offset into ft_algo_utils
+// Rename ft_parse_args vs ft_parse? ft_parse_args to ft_validate
+// Rewrite ft_disorder to store in function instead?
+// Clean up README on items within brackets
+
+// CHECKLIST
+// [] Remove outline in main
+// [] Check valgrind
+// [] Check program with provided checkers
+// [] Test program for edge cases
+
+// [] Norminette
+// [] Project requirements are met
+// [] Code compiles
+// [] Program meets benchmark margins in all scenarios
+
+// [] Push code to git repo
+// [] Redownload from git repo to ensure code has been pushed correctly
+// [] Recompile program to ensure it works
