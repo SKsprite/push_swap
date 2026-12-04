@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/04 16:16:28 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/04 20:53:11 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	main(int argc, char *argv[])
 }
 
 // TO-DO
-// Refactor code (shared function between simple and medium); combine max
+// Refactor code (shared functions between simple and medium); combine max
 // offset into ft_algo_utils
 // Rename ft_parse_args vs ft_parse? ft_parse_args to ft_validate
 // Rewrite ft_disorder to store in function instead?

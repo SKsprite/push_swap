@@ -63,6 +63,7 @@ Gemini was used for the following tasks:
 - Assisted in functions for operations
 - Suggestions on how to integrate simple algorithm adaptation with operations
 - Explanation of complex algorithms and assistance on integrating with operations
+- Edits for README (algorithms section)
 
 ## Algorithms
 
@@ -79,27 +80,53 @@ Factors taken into account for choosing an algorithm:
 
 For the simple algorithm sorting strategy, insertion sort adaptation was implemented. Apart from manageable implementation complexity for circular arrays, it also has good low-disorder adaptivity. For input sequence that has pre-existing order, the adaptation requires a lower operation count and scales down to O(n) moves.
 
-Insertion sort iteratively inserts an element of an unsorted list and into the correct position of a sorted list. The adaptatiion utilizes two separate circular arrays in `t_data`, one circular array (`stack_a`) functions as the unsorted list while the other (`stack_b`) functions as the sorted list. The top of `stack_a` is compared with the elements in `stack_b` before being placed in the correct position.
-
 ### Medium algorithm
 
 For the medium algorithm sorting strategy, chunk-based sorting was implemented. (Justify)
-
-(Explain)
 
 ### Complex algorithm
 
 For the complex algorithm sorting strategy, radix sort adaptation (Least Significant Digit (LSD)) was implemented. It meets the benchmark thresholds reliably and could be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner.
 
-Radix sort (LSD) starts sorting from the least significant digit of input elements. The process is repeated until all digits of the input elements have been sorted. The adaptation uses one circular array `stack_a` to hold the input elements, and the other circular array `stack_b` to sort a specific digit.
-
 ### Custom adaptive algorithm (learner's design)
 
-(Incomplete)
+### Rationale for thresholds
 
-1. Rationale for thresholds
-2. Internal techniques used in each regime
-3. Brief complexity argument (upper bounds) for time and space
+For a disorder ratio lower than 0.2, fewer than 20% of all pairs are inverted. This would mean that long the data has largely already been sorted. The adaptive O(n^2) strategy used, insertion sort adaptation, scales with misplaced elements but outperforms other methods of higher overhead.
+
+As the disorder exceeds 0.2, shifting unsorted elements using O(n^2) uses too many full-stack rotations. Using the O(n√n) strategy, the stack is broken into coarser bands which have lower pass overhead than full bit passes, while preventing quadratic rotation blow-up on moderately unsorted inputs.
+
+When the disorder reaches 0.5 and more, existing order in the stack cannot be sufficiently reliable to save moves. Using the O(n log n) strategy, a derministic linearithmic strategy is one that allows predictable operation scaling. This also keep move counts within performance benchmark targets even with data that have very high disorder.
+
+### Internal techniques used in each regime
+
+#### Low disorder regime
+
+Insertion sort iteratively inserts each element from the unsorted list into the correct position of a sorted list. The adaptation utilizes two separate circular arrays in `t_data`, one circular array (`stack_a`) functions as the unsorted list while the other (`stack_b`) functions as the sorted list. The top of `stack_a` is compared with the elements in `stack_b` before being placed in the correct position.
+
+#### Medium disorder regime
+
+(To be added)
+
+#### High disorder regime
+
+Radix sort (LSD) starts sorting from the least significant digit of input elements. The process is repeated until all digits of the input elements have been sorted. The adaptation uses one circular array `stack_a` to hold the input elements, and the other circular array `stack_b` to sort a specific digit.
+
+### Brief complexity argument (upper bounds) for time and space
+
+#### Time complexity
+
+For low disorder, each of the $n$ elements are limited to $O(n)$ circular rotations in aligning the target slot, in addition to $O(1)$ pushes. The total operations are thus bounded to $O(n^2)$, which scale down toward $\Omega(n)$ when the data is almost sorted.
+
+For medium disorder, (To be added)
+
+For high disorder, $\lceil \log_2 n \rceil$ bit passes are executed. For each pass, a maximum of $n$ plus $n$ moves. This results in a strict upper of $2n\lceil \log_2 n \rceil \in O(n \log n)$ operations.
+
+For the overall adaptive bound, since the quadratic and sub-quadratic routines only run on bounded disorder, all inputs that have a disorder of 0.5 and above would use a $O(n \log n)$ regime. Therefore, operation counts are limited to $O(n \log n)$.
+
+#### Space complexity
+
+The circular stacks have fixed buffers of capacity allocated, $n$, consuming $2n \times \text{sizeof}(\text{t\_element}) \in O(n)$ bytes of heap memory. Since a fixed number of scalar variables (O(1) stack space) is used by sorting loops, disorder calculations, and telemetry counters, this yields O(n) total space complexity across all regimes.
 
 ## Technical choices
 
