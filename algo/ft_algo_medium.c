@@ -12,43 +12,12 @@
 
 #include "../push_swap.h"
 
-/***
-
-	N = size of A
-
-	number_of_chunks = sqrt(N)
-	chunk_size = N / number_of_chunks
-
-	calculate first chunk boundaries
-
-	while chunks remain:
-		elements_to_inspect = size of A
-
-		while elements_to_inspect > 0:
-			inspect top of A
-
-			if element belongs to current chunk:
-				push to B
-
-				if element belongs to lower half:
-					rotate B
-			else:
-				rotate A
-
-			decrease elements_to_inspect
-
-		advance chunk boundaries
-
-	while B is not empty:
-		find largest element in B
-		calculate its position
-
-		choose shortest rotation direction
-		rotate B
-
-		push largest element to A
-***/
-
+/**
+ * @brief Integer square root, rounded up.
+ *
+ * @param n  The number to take the square root of.
+ * @return The smallest i such that i * i >= n.
+ */
 static int	ft_sqrt(int n)
 {
 	int	i;
@@ -59,46 +28,53 @@ static int	ft_sqrt(int n)
 	return (i);
 }
 
-static int	check_in_chunk(t_data *data, int current_chunk, int chunk_size)
-{
-	int			head;
-	t_element	*value_a;
-
-	value_a = data->stack_a->values;
-	head = data->stack_a->head;
-	return (value_a[head].rank >= current_chunk * chunk_size
-		&& value_a[head].rank < (current_chunk + 1) * chunk_size);
-}
-
+/**
+ * @brief Phase 1 of the medium algorithm: moves all of stack a to stack b.
+ *
+ * Uses a sliding window of 1.5 * sqrt(n) ranks. i counts the elements
+ * pushed so far. A rank <= i is pushed then rotated to the bottom of
+ * stack b; a rank <= i + window is pushed and stays on top; any other
+ * element is rotated past with ra. Stack b ends up with small ranks near
+ * the bottom and large ranks near the top.
+ *
+ * @param data  The data of the entire program.
+ */
 static void	med_push_b(t_data *data)
 {
-	int			chunk_size;
-	int			number_of_chunks;
-	int			current_chunk;
-	int			elements_to_inspect;
+	int			window_size;
+	int			i;
+	int			rank_top;
 
-	chunk_size = ft_sqrt(data->stack_a->size);
-	number_of_chunks = data->stack_a->size / chunk_size
-		+ (data->stack_a->size % chunk_size != 0);
-	current_chunk = -1;
-	while (++current_chunk < number_of_chunks)
+	i = 0;
+	window_size = 1.5 * ft_sqrt(data->stack_a->size);
+	while (data->stack_a->size > 0)
 	{
-		elements_to_inspect = data->stack_a->size + 1;
-		while (--elements_to_inspect > 0)
+		rank_top = rank_at(data->stack_a, 0);
+		if (rank_top <= i)
 		{
-			if (check_in_chunk(data, current_chunk, chunk_size))
-			{
-				ft_pb(data);
-				if (data->stack_b->values[data->stack_b->head].rank
-					< current_chunk * chunk_size + chunk_size / 2)
-					ft_rb(data);
-			}
-			else
-				ft_ra(data);
+			ft_pb(data);
+			ft_rb(data);
+			i++;
 		}
+		else if (rank_top <= i + window_size)
+		{
+			ft_pb(data);
+			i++;
+		}
+		else
+			ft_ra(data);
 	}
 }
 
+/**
+ * @brief Phase 2 of the medium algorithm: moves stack b back to stack a.
+ *
+ * Repeatedly brings the largest rank in stack b to the top using the
+ * shorter direction, then pushes it with pa, so stack a is built in
+ * sorted order from the top down.
+ *
+ * @param data  The data of the entire program.
+ */
 static void	med_push_a(t_data *data)
 {
 	while (data->stack_b->size > 0)

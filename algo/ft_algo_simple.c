@@ -12,6 +12,17 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Finds where a rank should be inserted into stack b.
+ *
+ * Stack b is kept in descending circular order. Returns the offset of
+ * the gap between a larger and a smaller neighbour. If key is a new
+ * largest or smallest rank, it belongs above the current largest.
+ *
+ * @param stack_b  The sorted stack to insert into.
+ * @param key  The rank to insert.
+ * @return The offset to rotate to the top of stack b before pushing key.
+ */
 static int	ft_insert_offset(t_stack *stack_b, int key)
 {
 	int	offset;

@@ -12,6 +12,16 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Checks whether a token matches a flag exactly.
+ *
+ * The token must start with str and be followed by a space or the end
+ * of the string, so "--medium2" does not match "--medium".
+ *
+ * @param argv  The token to check.
+ * @param str  The flag to compare against.
+ * @return 1 if the token is exactly the flag, 0 otherwise.
+ */
 static int	ex_strncmp(char *argv, char *str)
 {
 	int	len;
@@ -21,6 +31,14 @@ static int	ex_strncmp(char *argv, char *str)
 		&& (argv[len] == ' ' || argv[len] == '\0'));
 }
 
+/**
+ * @brief Sets the strategy from a strategy flag.
+ *
+ * Exits with "Error" if the token is not a known flag.
+ *
+ * @param argv  The flag token.
+ * @param data  The data of the entire program.
+ */
 static void	ft_strat(char *argv, t_data *data)
 {
 	if (ex_strncmp(argv, "--simple"))
@@ -35,6 +53,15 @@ static void	ft_strat(char *argv, t_data *data)
 		free_error(data);
 }
 
+/**
+ * @brief Handles a token starting with "--".
+ *
+ * Turns on bench mode for --bench, otherwise treats it as a strategy
+ * flag.
+ *
+ * @param argv  The flag token.
+ * @param data  The data of the entire program.
+ */
 void	ft_flags(char *argv, t_data *data)
 {
 	if (ex_strncmp(argv, "--bench"))

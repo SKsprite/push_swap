@@ -12,6 +12,14 @@
 
 #include "push_swap.h"
 
+/**
+ * @brief Picks a sorting strategy from the measured disorder.
+ *
+ * Uses simple below 0.2, medium from 0.2 up to 0.5, and complex at 0.5
+ * and above.
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_adaptive(t_data *data)
 {
 	if (data->cfg->disorder < 0.2)
@@ -22,6 +30,15 @@ void	ft_adaptive(t_data *data)
 		ft_algo_complex(data);
 }
 
+/**
+ * @brief Sorts stack a using the strategy chosen by the flags.
+ *
+ * Returns straight away if stack a is already sorted (disorder 0). If
+ * it is sorted but rotated, only rotates it into place. Otherwise runs
+ * the selected strategy, or the adaptive one by default.
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_sort(t_data *data)
 {
 	if (!data || !data->stack_a || !data->stack_b)

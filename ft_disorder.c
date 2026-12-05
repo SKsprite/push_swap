@@ -12,6 +12,13 @@
 
 #include "push_swap.h"
 
+/**
+ * @brief Gets the value of the element at a position from the top of a stack.
+ *
+ * @param stack_a  The stack to read from.
+ * @param offset  Offset from the top (0 is the top element).
+ * @return The original input value at that position.
+ */
 static int	ft_getval(t_stack *stack_a, int offset)
 {
 	return (stack_a->values[(stack_a->head + offset) % stack_a->cap].value);

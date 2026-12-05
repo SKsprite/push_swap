@@ -12,6 +12,13 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Swaps the top two elements of a stack.
+ *
+ * Does nothing if the stack has fewer than 2 elements.
+ *
+ * @param stack  The stack to swap.
+ */
 static void	ft_swap(t_stack *stack)
 {
 	t_element	tmp;
@@ -23,6 +30,14 @@ static void	ft_swap(t_stack *stack)
 	stack->values[(stack->head + 1) % stack->cap] = tmp;
 }
 
+/**
+ * @brief sa: swaps the top two elements of stack a.
+ *
+ * Does nothing if stack a has fewer than 2 elements. Updates the
+ * operation counters and prints "sa".
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_sa(t_data *data)
 {
 	if (!data || !data->stack_a || data->stack_a->size < 2)
@@ -33,6 +48,14 @@ void	ft_sa(t_data *data)
 	write(1, "sa\n", 3);
 }
 
+/**
+ * @brief sb: swaps the top two elements of stack b.
+ *
+ * Does nothing if stack b has fewer than 2 elements. Updates the
+ * operation counters and prints "sb".
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_sb(t_data *data)
 {
 	if (!data || !data->stack_b || data->stack_b->size < 2)
@@ -43,6 +66,14 @@ void	ft_sb(t_data *data)
 	write(1, "sb\n", 3);
 }
 
+/**
+ * @brief ss: swaps the top two elements of both stacks.
+ *
+ * Counted and printed as a single "ss" operation. Does nothing if
+ * neither stack has at least 2 elements.
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_ss(t_data *data)
 {
 	if (!data || !data->stack_a || !data->stack_b

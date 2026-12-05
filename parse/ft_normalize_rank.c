@@ -12,6 +12,15 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Assigns each element in stack a its rank among all inputs.
+ *
+ * The rank is the number of inputs smaller than the element, so ranks
+ * run from 0 to size - 1. The algorithms sort on ranks instead of the
+ * original values.
+ *
+ * @param data  The data of the entire program.
+ */
 void	normalize_rank(t_data *data)
 {
 	int			i;

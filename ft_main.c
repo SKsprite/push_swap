@@ -12,6 +12,16 @@
 
 #include "push_swap.h"
 
+/**
+ * @brief Entry point: parses the input, sorts it and prints the operations.
+ *
+ * Prints nothing if there are no arguments. Exits with "Error" on
+ * invalid input. Prints the benchmark report if --bench was given.
+ *
+ * @param argc  Number of command-line arguments.
+ * @param argv  The command-line arguments (flags and integers).
+ * @return 0 on success.
+ */
 int	main(int argc, char *argv[])
 {
 	t_data		*data;

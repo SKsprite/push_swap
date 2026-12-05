@@ -12,12 +12,20 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Prints "Error" to stderr and exits with status 1.
+ */
 void	ft_error(void)
 {
 	write(2, "Error\n", 6);
 	exit(1);
 }
 
+/**
+ * @brief Frees both stacks and their element arrays.
+ *
+ * @param data  The data of the entire program.
+ */
 void	free_stack(t_data *data)
 {
 	free(data->stack_a->values);
@@ -41,6 +49,11 @@ void	free_data(t_data *data)
 	free(data);
 }
 
+/**
+ * @brief Frees all program data, then prints "Error" and exits.
+ *
+ * @param data  The data of the entire program.
+ */
 void	free_error(t_data *data)
 {
 	free_data(data);

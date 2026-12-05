@@ -12,6 +12,14 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Rotates a stack down by one: the bottom element becomes the top.
+ *
+ * Moves head back one slot (wrapping around) and copies the bottom
+ * element into it. Does nothing if the stack has fewer than 2 elements.
+ *
+ * @param stack  The stack to rotate.
+ */
 static void	ft_revrotate(t_stack *stack)
 {
 	if (!stack || stack->size < 2)
@@ -21,6 +29,14 @@ static void	ft_revrotate(t_stack *stack)
 			->head + stack->size) % stack->cap];
 }
 
+/**
+ * @brief rra: rotates stack a down by one.
+ *
+ * Does nothing if stack a has fewer than 2 elements. Updates the
+ * operation counters and prints "rra".
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_rra(t_data *data)
 {
 	if (!data || !data->stack_a || data->stack_a->size < 2)
@@ -31,6 +47,14 @@ void	ft_rra(t_data *data)
 	write(1, "rra\n", 4);
 }
 
+/**
+ * @brief rrb: rotates stack b down by one.
+ *
+ * Does nothing if stack b has fewer than 2 elements. Updates the
+ * operation counters and prints "rrb".
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_rrb(t_data *data)
 {
 	if (!data || !data->stack_b || data->stack_b->size < 2)
@@ -41,6 +65,14 @@ void	ft_rrb(t_data *data)
 	write(1, "rrb\n", 4);
 }
 
+/**
+ * @brief rrr: rotates both stacks down by one.
+ *
+ * Counted and printed as a single "rrr" operation. Does nothing if
+ * neither stack has at least 2 elements.
+ *
+ * @param data  The data of the entire program.
+ */
 void	ft_rrr(t_data *data)
 {
 	if (!data || !data->stack_a || !data->stack_b

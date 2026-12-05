@@ -12,45 +12,68 @@
 
 #include "../push_swap.h"
 
-// static int	ft_is_sorted(t_stack *stack_a)
-// {
-// 	int	offset;
-// 	int	curr_rank;
-// 	int	next_rank;
+/**
+ * @brief Checks whether a stack is in ascending order from the top.
+ *
+ * @param stack_a  The stack to check.
+ * @return 1 if sorted (or fewer than 2 elements), 0 otherwise.
+ */
+static int	ft_is_sorted(t_stack *stack_a)
+{
+	int	offset;
+	int	curr_rank;
+	int	next_rank;
 
-// 	if (!stack_a || stack_a->size < 2)
-// 		return (1);
-// 	offset = 0;
-// 	while (offset < stack_a->size - 1)
-// 	{
-// 		curr_rank = rank_at(stack_a, offset);
-// 		next_rank = rank_at(stack_a, offset + 1);
-// 		if (curr_rank > next_rank)
-// 			return (0);
-// 		offset++;
-// 	}
-// 	return (1);
-// }
+	if (!stack_a || stack_a->size < 2)
+		return (1);
+	offset = 0;
+	while (offset < stack_a->size - 1)
+	{
+		curr_rank = rank_at(stack_a, offset);
+		next_rank = rank_at(stack_a, offset + 1);
+		if (curr_rank > next_rank)
+			return (0);
+		offset++;
+	}
+	return (1);
+}
 
-// static void	ft_sort_three(t_data *data)
-// {
-// 	int	r0;
-// 	int	r1;
-// 	int	r2;
+/**
+ * @brief Sorts exactly three elements in stack a in at most two moves.
+ *
+ * Moves the largest to the bottom with ra or rra, then swaps the top
+ * two with sa if needed.
+ *
+ * @param data  The data of the entire program.
+ */
+static void	ft_sort_three(t_data *data)
+{
+	int	r0;
+	int	r1;
+	int	r2;
 
-// 	r0 = rank_at(data->stack_a, 0);
-// 	r1 = rank_at(data->stack_a, 1);
-// 	r2 = rank_at(data->stack_a, 2);
-// 	if (r0 > r1 && r0 > r2)
-// 		ft_ra(data);
-// 	else if (r1 > r0 && r1 > r2)
-// 		ft_rra(data);
-// 	r0 = rank_at(data->stack_a, 0);
-// 	r1 = rank_at(data->stack_a, 1);
-// 	if (r0 > r1)
-// 		ft_sa(data);
-// }
+	r0 = rank_at(data->stack_a, 0);
+	r1 = rank_at(data->stack_a, 1);
+	r2 = rank_at(data->stack_a, 2);
+	if (r0 > r1 && r0 > r2)
+		ft_ra(data);
+	else if (r1 > r0 && r1 > r2)
+		ft_rra(data);
+	r0 = rank_at(data->stack_a, 0);
+	r1 = rank_at(data->stack_a, 1);
+	if (r0 > r1)
+		ft_sa(data);
+}
 
+/**
+ * @brief Sorts stack a when it has 5 or fewer elements.
+ *
+ * For two elements, swaps if needed. Otherwise pushes the smallest
+ * elements to stack b until three remain, sorts those three, then
+ * pushes everything back.
+ *
+ * @param data  The data of the entire program.
+ */
 static void	ft_sort_small(t_data *data)
 {
 	if (data->stack_a->size == 2)
@@ -69,6 +92,16 @@ static void	ft_sort_small(t_data *data)
 		ft_pa(data);
 }
 
+/**
+ * @brief Performs one radix sort pass on a single bit of the ranks.
+ *
+ * Elements whose rank has a 0 at this bit are pushed to stack b, the
+ * rest are rotated with ra. All of stack b is then pushed back. Stops
+ * early if stack b is empty and stack a is already sorted.
+ *
+ * @param data  The data of the entire program.
+ * @param bit  The bit position to sort on (0 is the least significant).
+ */
 static void	ft_radix_pass(t_data *data, int bit)
 {
 	int	i;

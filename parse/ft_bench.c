@@ -12,6 +12,11 @@
 
 #include "../push_swap.h"
 
+/**
+ * @brief Prints the disorder as a percentage with two decimals to stderr.
+ *
+ * @param cfg  The configuration holding the disorder.
+ */
 static void	ft_putdisorder(t_config *cfg)
 {
 	int	num;
@@ -25,6 +30,15 @@ static void	ft_putdisorder(t_config *cfg)
 	ft_putendl_fd("%", 2);
 }
 
+/**
+ * @brief Gets the display name of the strategy used.
+ *
+ * For the adaptive strategy, also shows which complexity class the
+ * disorder selected.
+ *
+ * @param cfg  The configuration holding the strategy and disorder.
+ * @return A string literal naming the strategy and its complexity.
+ */
 static char	*ft_putstrat(t_config *cfg)
 {
 	char	*s;
@@ -47,6 +61,11 @@ static char	*ft_putstrat(t_config *cfg)
 	return (s);
 }
 
+/**
+ * @brief Prints the count of each operation to stderr.
+ *
+ * @param cfg  The configuration holding the operation counters.
+ */
 static void	ft_putops(t_config *cfg)
 {
 	ft_putstr_fd("[bench] sa: ", 2);
@@ -75,6 +94,14 @@ static void	ft_putops(t_config *cfg)
 	ft_putstr_fd("\n", 2);
 }
 
+/**
+ * @brief Prints the benchmark report to stderr when --bench was given.
+ *
+ * Reports disorder, strategy, total operation count and each
+ * operation's count. Does nothing if bench mode is off.
+ *
+ * @param cfg  The configuration holding the benchmark data.
+ */
 void	ft_bench(t_config *cfg)
 {
 	if (!cfg || !cfg->bench_mode)
