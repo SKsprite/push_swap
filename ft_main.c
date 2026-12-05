@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 18:12:17 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/05 19:41:39 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,14 +43,7 @@ int	main(int argc, char *argv[])
 // [x] Code compiles
 // [x] Program meets benchmark margins in all scenarios
 
+// [] Take files out of folders and put into root directory
 // [] Push code to git repo
 // [] Redownload from git repo to ensure code has been pushed correctly
 // [] Recompile program to ensure it works
-
-// TESTING NOTES
-
-// For lesser numbers, e.g. ./push_swap --adaptive --bench 5 4 3 1 2
-// where 5 4 3 1 2 has a high disorder, which directs to the complex strategy,
-// it is a higher operation count compared to ./push_swap --simple --bench
-// 5 4 3 1 2 which uses the simple strategy despite having a high disorder
-// but still has a lower operation count.
