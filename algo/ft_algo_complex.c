@@ -6,57 +6,50 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:48:57 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 20:27:23 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/05 20:32:03 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	ft_is_sorted(t_stack *stack_a)
-{
-	int	offset;
-	int	curr_rank;
-	int	next_rank;
+// static int	ft_is_sorted(t_stack *stack_a)
+// {
+// 	int	offset;
+// 	int	curr_rank;
+// 	int	next_rank;
 
-	if (!stack_a || stack_a->size < 2)
-		return (1);
-	offset = 0;
-	while (offset < stack_a->size - 1)
-	{
-		curr_rank = stack_a->values[(stack_a->head + offset) % stack_a->
-			cap].rank;
-		next_rank = stack_a->values[(stack_a->head + offset + 1) % stack_a->
-			cap].rank;
-		if (curr_rank > next_rank)
-			return (0);
-		offset++;
-	}
-	return (1);
-}
+// 	if (!stack_a || stack_a->size < 2)
+// 		return (1);
+// 	offset = 0;
+// 	while (offset < stack_a->size - 1)
+// 	{
+// 		curr_rank = rank_at(stack_a, offset);
+// 		next_rank = rank_at(stack_a, offset + 1);
+// 		if (curr_rank > next_rank)
+// 			return (0);
+// 		offset++;
+// 	}
+// 	return (1);
+// }
 
-static void	ft_sort_three(t_data *data)
-{
-	int	r0;
-	int	r1;
-	int	r2;
+// static void	ft_sort_three(t_data *data)
+// {
+// 	int	r0;
+// 	int	r1;
+// 	int	r2;
 
-	r0 = data->stack_a->values[(data->stack_a->head + 0) % data
-		->stack_a->cap].rank;
-	r1 = data->stack_a->values[(data->stack_a->head + 1) % data
-		->stack_a->cap].rank;
-	r2 = data->stack_a->values[(data->stack_a->head + 2) % data
-		->stack_a->cap].rank;
-	if (r0 > r1 && r0 > r2)
-		ft_ra(data);
-	else if (r1 > r0 && r1 > r2)
-		ft_rra(data);
-	r0 = data->stack_a->values[(data->stack_a->head + 0) % data
-		->stack_a->cap].rank;
-	r1 = data->stack_a->values[(data->stack_a->head + 1) % data
-		->stack_a->cap].rank;
-	if (r0 > r1)
-		ft_sa(data);
-}
+// 	r0 = rank_at(data->stack_a, 0);
+// 	r1 = rank_at(data->stack_a, 1);
+// 	r2 = rank_at(data->stack_a, 2);
+// 	if (r0 > r1 && r0 > r2)
+// 		ft_ra(data);
+// 	else if (r1 > r0 && r1 > r2)
+// 		ft_rra(data);
+// 	r0 = rank_at(data->stack_a, 0);
+// 	r1 = rank_at(data->stack_a, 1);
+// 	if (r0 > r1)
+// 		ft_sa(data);
+// }
 
 static void	ft_sort_small(t_data *data)
 {

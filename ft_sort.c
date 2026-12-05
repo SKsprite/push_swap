@@ -28,6 +28,11 @@ void	ft_sort(t_data *data)
 		return ;
 	if (data->cfg->disorder == 0.0)
 		return ;
+	if (is_circle_sorted(data->stack_a))
+	{
+		ft_rotation_a(data, ft_min_offset(data->stack_a));
+		return ;
+	}
 	if (data->cfg->strategy == SIMPLE)
 		ft_algo_simple(data);
 	else if (data->cfg->strategy == MEDIUM)

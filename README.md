@@ -147,7 +147,7 @@ The circular stacks have fixed buffers of capacity allocated, $n$, consuming $2n
 
 - Stanley Koh (stkoh)
 	- Integer parsing
-	- Stack initialization and allocation
+	- Stack initialization, allocation and deallocation
 	- Validation of data and populating stacks
 	- Assigning ranks to data read using normalization
 	- Medium & complex algorithms

@@ -21,10 +21,8 @@ static int	ft_insert_offset(t_stack *stack_b, int key)
 	offset = 0;
 	while (offset < stack_b->size)
 	{
-		curr_rank = stack_b->values[(stack_b->head + offset)
-			% stack_b->cap].rank;
-		next_rank = stack_b->values[(stack_b->head + ((offset + 1)
-					% stack_b->size)) % stack_b->cap].rank;
+		curr_rank = rank_at(stack_b, offset);
+		next_rank = rank_at(stack_b, (offset + 1) % stack_b->size);
 		if (curr_rank > key && key > next_rank)
 			return ((offset + 1) % stack_b->size);
 		offset++;
@@ -52,10 +50,10 @@ void	ft_algo_simple(t_data *data)
 	while (data->stack_a->size > 0)
 	{
 		key = data->stack_a->values[data->stack_a->head].rank;
-		ft_rotation(data, ft_insert_offset(data->stack_b, key));
+		ft_rotation_b(data, ft_insert_offset(data->stack_b, key));
 		ft_pb(data);
 	}
-	ft_rotation(data, ft_max_offset(data->stack_b));
+	ft_rotation_b(data, ft_max_offset(data->stack_b));
 	while (data->stack_b->size > 0)
 		ft_pa(data);
 }

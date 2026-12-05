@@ -35,6 +35,8 @@ static long	ft_strtol(char *str)
 	{
 		nbr = nbr * 10 + (str[i] - '0');
 		i++;
+		if (nbr > ((long) INT_MIN * -1))
+			return (nbr);
 	}
 	return (sign * nbr);
 }
@@ -44,5 +46,5 @@ int	checkoverflow(char *str)
 	long	num;
 
 	num = ft_strtol(str);
-	return (num < INT_MIN || num > INT_MAX);
+	return (num < (long) INT_MIN || num > (long) INT_MAX);
 }
