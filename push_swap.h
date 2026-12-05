@@ -92,6 +92,8 @@ typedef struct s_data
 // utils
 int		rank_at(t_stack *stack, int pos);
 int		is_circle_sorted(t_stack *stack);
+int		ft_max_offset(t_stack *stack);
+int		ft_min_offset(t_stack *stack);
 
 // Program
 t_data	*init_data(int size_of_stack);
@@ -126,8 +128,8 @@ void	ft_adaptive(t_data *data);
 void	ft_algo_complex(t_data *data);
 void	ft_algo_medium(t_data *data);
 void	ft_algo_simple(t_data *data);
-int		ft_max_offset(t_stack *stack_b);
-void	ft_rotation(t_data *data, int offset);
+void	ft_rotation_a(t_data *data, int offset);
+void	ft_rotation_b(t_data *data, int offset);
 
 // Error
 void	free_data(t_data *data);

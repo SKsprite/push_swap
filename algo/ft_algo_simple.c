@@ -50,10 +50,10 @@ void	ft_algo_simple(t_data *data)
 	while (data->stack_a->size > 0)
 	{
 		key = data->stack_a->values[data->stack_a->head].rank;
-		ft_rotation(data, ft_insert_offset(data->stack_b, key));
+		ft_rotation_b(data, ft_insert_offset(data->stack_b, key));
 		ft_pb(data);
 	}
-	ft_rotation(data, ft_max_offset(data->stack_b));
+	ft_rotation_b(data, ft_max_offset(data->stack_b));
 	while (data->stack_b->size > 0)
 		ft_pa(data);
 }

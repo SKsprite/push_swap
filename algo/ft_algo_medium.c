@@ -103,7 +103,7 @@ static void	med_push_a(t_data *data)
 {
 	while (data->stack_b->size > 0)
 	{
-		ft_rotation(data, ft_max_offset(data->stack_b));
+		ft_rotation_b(data, ft_max_offset(data->stack_b));
 		ft_pa(data);
 	}
 }
