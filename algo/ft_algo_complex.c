@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:48:57 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 20:00:46 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/05 20:27:23 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ static int	ft_is_sorted(t_stack *stack_a)
 	offset = 0;
 	while (offset < stack_a->size - 1)
 	{
-		curr_rank = stack_a->values[(stack_a->head + offset) % stack_a->cap
-			% stack_a->cap].rank;
+		curr_rank = stack_a->values[(stack_a->head + offset) % stack_a->
+			cap].rank;
 		next_rank = stack_a->values[(stack_a->head + offset + 1) % stack_a->
 			cap].rank;
 		if (curr_rank > next_rank)
@@ -64,6 +64,7 @@ static void	ft_sort_small(t_data *data)
 	{
 		if (!ft_is_sorted(data->stack_a))
 			ft_sa(data);
+		return ;
 	}
 	while (data->stack_a->size > 3)
 	{
@@ -85,6 +86,8 @@ static void	ft_radix_pass(t_data *data, int bit)
 	size = data->stack_a->size;
 	while (i < size)
 	{
+		if (data->stack_b->size == 0 && ft_is_sorted(data->stack_a))
+			break ;
 		top_rank = data->stack_a->values[data->stack_a->head].rank;
 		if (((top_rank >> bit) & 1) == 0)
 			ft_pb(data);
@@ -112,6 +115,13 @@ void	ft_algo_complex(t_data *data)
 
 	if (!data || !data->stack_a || !data->stack_b || data->stack_a->size < 2)
 		return ;
+	if (ft_is_sorted(data->stack_a) == 1)
+		return ;
+	if (data->stack_a->size <= 5)
+	{
+		ft_sort_small(data);
+		return ;
+	}
 	max_bits = 0;
 	max_rank = data->stack_a->size - 1;
 	while ((max_rank >> max_bits) != 0)
