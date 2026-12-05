@@ -12,7 +12,12 @@
 
 #include "../push_swap.h"
 
-int	ft_max_offset(t_stack *stack_b)
+int	rank_at(t_stack *stack, int pos)
+{
+	return (stack->values[(stack->head + pos) % stack->cap].rank);
+}
+
+int	ft_max_offset(t_stack *stack)
 {
 	int	max;
 	int	offset;
@@ -20,19 +25,38 @@ int	ft_max_offset(t_stack *stack_b)
 
 	max = 0;
 	offset = 0;
-	max_rank = stack_b->values[stack_b->head].rank;
-	while (offset < stack_b->size)
+	max_rank = rank_at(stack, 0);
+	while (offset < stack->size)
 	{
-		if (stack_b->values[(stack_b->head + offset) % stack_b->cap].rank
-			> max_rank)
+		if (rank_at(stack, offset) > max_rank)
 		{
-			max_rank = stack_b->values[(stack_b->head + offset)
-				% stack_b->cap].rank;
+			max_rank = rank_at(stack, offset);
 			max = offset;
 		}
 		offset++;
 	}
 	return (max);
+}
+
+int	ft_min_offset(t_stack *stack)
+{
+	int	min;
+	int	offset;
+	int	min_rank;
+
+	min = INT_MAX;
+	offset = 0;
+	min_rank = rank_at(stack, 0);
+	while (offset < stack->size)
+	{
+		if (rank_at(stack, offset) < min_rank)
+		{
+			min_rank = rank_at(stack, offset);
+			min = offset;
+		}
+		offset++;
+	}
+	return (min);
 }
 
 void	ft_rotation(t_data *data, int offset)

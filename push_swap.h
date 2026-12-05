@@ -89,6 +89,10 @@ typedef struct s_data
 	t_config	*cfg;
 }	t_data;
 
+// utils
+int		rank_at(t_stack *stack, int pos);
+int		is_circle_sorted(t_stack *stack);
+
 // Program
 t_data	*init_data(int size_of_stack);
 int		init_stacks(int size_of_stack, t_data *data);

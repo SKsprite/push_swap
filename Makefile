@@ -13,6 +13,7 @@ SRCS		= \
 			algo/ft_algo_complex.c \
 			algo/ft_algo_medium.c \
 			algo/ft_algo_simple.c \
+			algo/ft_algo_shortcut.c \
 			algo/ft_algo_utils.c \
 			ops/ft_ops_push.c \
 			ops/ft_ops_revrotate.c \
