@@ -6,7 +6,7 @@
 /*   By: stkoh <stkoh@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:45:22 by stkoh             #+#    #+#             */
-/*   Updated: 2026/11/30 14:45:34 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/05 18:09:58 by stkoh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static int	is_number(char *str, int len)
 	int	i;
 
 	i = 0;
-	if (str[i] == '-')
+	if (str[i] == '-' || str[i] == '+')
 		i++;
 	if (i == len)
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 17:19:56 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/05 18:12:17 by stkoh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,6 @@ int	main(int argc, char *argv[])
 
 // CHECKLIST
 // [] Clean up README
-// [x] Check function declarations in header file
-// - In ft_parse_arg.c, is token_len used elsewhere? if not add static
-// - In ft_parse.c, is add_to_stack_data used elsewhere? if not add static
-// - In ft_utils.c, is ft_strol used elsewhere? if not add static
 // [x] Remove outline in main
 
 // [x] Check valgrind
@@ -52,19 +48,6 @@ int	main(int argc, char *argv[])
 // [] Recompile program to ensure it works
 
 // TESTING NOTES
-// ./push_swap --bench (no arguments given) prints benchmark output;
-// should it not display anything or return error instead?
-
-// ./push_swap --simple/--medium/--complex (no arguments given)
-// does not display anything; should it return error instead?
-
-// ./push_swap "" returns the prompt but should return error instead.
-
-// +1, +2, etc.; a number with a plus in front returns an error. Should it
-// be considered a valid input?
-
-// ./push_swap --bench 1 2 3 4 5, with a disorder of 0.0, is already sorted
-// but it is still redirected to the simple regime within adaptive
 
 // For lesser numbers, e.g. ./push_swap --adaptive --bench 5 4 3 1 2
 // where 5 4 3 1 2 has a high disorder, which directs to the complex strategy,

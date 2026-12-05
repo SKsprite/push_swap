@@ -6,13 +6,13 @@
 /*   By: stkoh <stkoh@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:08:26 by stkoh             #+#    #+#             */
-/*   Updated: 2026/11/30 16:08:28 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/05 18:03:45 by stkoh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	ft_strtol(char *str)
+static long	ft_strtol(char *str)
 {
 	long	nbr;
 	int		i;

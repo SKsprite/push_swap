@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:54:09 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/27 14:07:03 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/05 18:02:15 by stkoh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	ft_flags(char *argv, t_data *data)
  * @param str  The number to add to stack in ascii
  * @param data  The data of the entire program.
  */
-void	add_to_stack_data(char *str, t_data *data)
+static void	add_to_stack_data(char *str, t_data *data)
 {
 	int			num;
 	int			i;
