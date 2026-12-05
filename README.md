@@ -149,7 +149,7 @@ The circular stacks have fixed buffers of capacity allocated, $n$, consuming $2n
 	- Integer parsing
 	- Stack initialization and allocation
 	- Validation of data and populating stacks
-	- Assigning ranks to data parsed through normalization
+	- Assigning ranks to data read using normalization
 	- Medium & complex algorithms
 - Jarel Yam (jayam)
 	- Flag parsing
