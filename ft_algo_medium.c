@@ -29,6 +29,27 @@ static int	ft_sqrt(int n)
 }
 
 /**
+ * @brief Finds the offset of a rank in a stack.
+ *
+ * @param stack  The stack to search.
+ * @param rank   The rank to find.
+ * @return The offset of the rank, or -1 if not found.
+ */
+int	find_rank_offset(t_stack *stack, int rank)
+{
+	int	offset;
+
+	offset = 0;
+	while (offset < stack->size)
+	{
+		if (rank_at(stack, offset) == rank)
+			return (offset);
+		offset++;
+	}
+	return (-1);
+}
+
+/**
  * @brief Phase 1 of the medium algorithm: moves all of stack a to stack b.
  *
  * Uses a sliding window of 1.5 * sqrt(n) ranks. i counts the elements
@@ -69,27 +90,44 @@ static void	med_push_b(t_data *data)
 /**
  * @brief Phase 2 of the medium algorithm: moves stack b back to stack a.
  *
- * Repeatedly brings the largest rank in stack b to the top using the
- * shorter direction, then pushes it with pa, so stack a is built in
- * sorted order from the top down.
+ * Each pass pushes one element with pa: the largest rank in stack b, or
+ * the second largest (max - 1) when it is fewer rotations away (see
+ * pick_target). Rotations use the shorter direction. When max - 1 goes
+ * first, swap_next remembers it, and the next pass pushes max on top of
+ * it and fixes the pair with sa. Stack a is built in sorted order from
+ * the top down.
  *
  * @param data  The data of the entire program.
  */
 static void	med_push_a(t_data *data)
 {
-	while (data->stack_b->size > 0)
+	int		max;
+	int		swap_next;
+	int		target;
+	t_stack	*stack_b;
+
+	stack_b = data->stack_b;
+	swap_next = 0;
+	while (stack_b->size > 0)
 	{
-		ft_rotation_b(data, ft_max_offset(data->stack_b));
+		max = ft_max_offset(stack_b);
+		target = pick_target(stack_b, max);
+		ft_rotation_b(data, target);
 		ft_pa(data);
+		if (swap_next && target == max)
+			ft_sa(data);
+		swap_next = (target != max);
 	}
 }
 
 /**
- * @brief Medium sorting algorithm
- * 
- * Sorts data structure based on a medium sorting algorithm.
- * 
- * @param data The data that was parsed and stored in t_data
+ * @brief Medium sorting algorithm, O(n sqrt n) operations.
+ *
+ * A sliding window of 1.5 * sqrt(n) ranks moves every element to stack b
+ * so that b ends up roughly ordered (med_push_b), then the elements come
+ * back to stack a largest first (med_push_a).
+ *
+ * @param data  The data of the entire program.
  */
 void	ft_algo_medium(t_data *data)
 {

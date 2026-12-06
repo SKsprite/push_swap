@@ -94,6 +94,8 @@ int		rank_at(t_stack *stack, int pos);
 int		is_circle_sorted(t_stack *stack);
 int		ft_max_offset(t_stack *stack);
 int		ft_min_offset(t_stack *stack);
+int		pick_target(t_stack *stack_b, int max);
+int		find_rank_offset(t_stack *stack, int rank);
 
 // Program
 t_data	*init_data(int size_of_stack);
@@ -124,6 +126,7 @@ void	ft_rrr(t_data *data);
 void	ft_rr(t_data *data);
 
 // Sorting
+void	ft_sort_small(t_data *data);
 void	ft_adaptive(t_data *data);
 void	ft_algo_complex(t_data *data);
 void	ft_algo_medium(t_data *data);

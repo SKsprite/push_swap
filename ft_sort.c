@@ -34,8 +34,9 @@ void	ft_adaptive(t_data *data)
  * @brief Sorts stack a using the strategy chosen by the flags.
  *
  * Returns straight away if stack a is already sorted (disorder 0). If
- * it is sorted but rotated, only rotates it into place. Otherwise runs
- * the selected strategy, or the adaptive one by default.
+ * it is sorted but rotated, only rotates it into place. Three or fewer
+ * elements are sorted directly with ft_sort_small. Otherwise runs the
+ * selected strategy, or the adaptive one by default.
  *
  * @param data  The data of the entire program.
  */
@@ -46,10 +47,9 @@ void	ft_sort(t_data *data)
 	if (data->cfg->disorder == 0.0)
 		return ;
 	if (is_circle_sorted(data->stack_a))
-	{
-		ft_rotation_a(data, ft_min_offset(data->stack_a));
-		return ;
-	}
+		return (ft_rotation_a(data, ft_min_offset(data->stack_a)));
+	if (data->stack_a->size <= 3)
+		return (ft_sort_small(data));
 	if (data->cfg->strategy == SIMPLE)
 		ft_algo_simple(data);
 	else if (data->cfg->strategy == MEDIUM)

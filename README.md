@@ -76,8 +76,8 @@ Claude was used for the following tasks:
 - Testing functionality of the program
 - Assistance with debugging some edge cases and pointing out bugs found while testing
 -- ranks not being assigned, stack head not set after parsing, an uninitialised variable in the medium algorithm, valgrind error due to wrong function call
-- Explanation of the medium algorithm and how to optimise it (sliding-window approach, chunk size tuning)
-- Edits for README (usage, medium algorithm sections)
+- Explanation of the medium algorithm and how to optimise it (sliding-window approach, chunk size tuning, second-largest (max − 1) extraction in phase 2)
+- Edits for README (usage, medium algorithm sections) and documentation comments for the medium algorithm
 
 Gemini was used for the following tasks:
 
@@ -112,7 +112,9 @@ For the simple algorithm sorting strategy, an adaptation of insertion sort was i
 
 For the medium algorithm sorting strategy, a sliding-window variant of chunk-based sorting was implemented. Our first version used fixed chunks of size √n and scanned the whole of `stack_a` once per chunk, which wasted many `ra` moves after each chunk had already been pushed. The sliding window removes those full passes: the range of ranks accepted into `stack_b` moves forward each time an element is pushed, so elements are taken as soon as they become eligible.
 
-On random inputs (20 runs each), this reduced the average operation count from about 825 to about 570 for 100 numbers, and from about 7630 to about 5100 for 500 numbers.
+When moving elements back to `stack_a`, the second largest element (max − 1) is pushed first whenever it is fewer rotations away than the largest; once the largest follows, a single `sa` puts the pair in order. This saves rotations whenever the two are close together in `stack_b`, at the cost of one extra `sa`.
+
+On random inputs (20 runs each), these changes reduced the average operation count from about 825 to about 555 for 100 numbers, and from about 7630 to about 4740 for 500 numbers.
 
 ### Complex algorithm
 
@@ -120,7 +122,7 @@ For the complex algorithm sorting strategy, an adaptation of bitwise radix sort 
 
 ### Custom adaptive algorithm (learner's design)
 
-The adaptive strategy (the default) first measures the disorder of `stack_a`, then picks a strategy from it: simple below 0.2, medium from 0.2 up to 0.5, and complex at 0.5 and above. Before any strategy runs, two shortcuts are checked: a stack with zero disorder is left untouched, and a stack that is already sorted but rotated (e.g. `3 4 5 1 2`) is only rotated into place using the shorter direction.
+The adaptive strategy (the default) first measures the disorder of `stack_a`, then picks a strategy from it: simple below 0.2, medium from 0.2 up to 0.5, and complex at 0.5 and above. Before any strategy runs, three shortcuts are checked: a stack with zero disorder is left untouched, a stack that is already sorted but rotated (e.g. `3 4 5 1 2`) is only rotated into place using the shorter direction, and a stack of three or fewer elements is sorted directly in at most two moves.
 
 ### Rationale for thresholds
 
@@ -155,7 +157,12 @@ The sliding window works in two phases.
 
 Smaller ranks therefore collect near the bottom of `stack_b` and larger ranks near the top, so `stack_b` ends up roughly ordered.
 
-**Phase 2 (`stack_b` to `stack_a`).** The largest rank left in `stack_b` is brought to the top using whichever direction is shorter (`rb` or `rrb`), then pushed (`pa`). Because the largest remaining element is always pushed next, `stack_a` is built in sorted order from the top down.
+**Phase 2 (`stack_b` to `stack_a`).** Each pass pushes one element with `pa`, after bringing it to the top using whichever direction is shorter (`rb` or `rrb`):
+
+- normally the largest rank left in `stack_b`;
+- but if the second largest (max − 1) is strictly fewer rotations away, it is pushed first, and a flag remembers this. On the next pass the largest is pushed on top of it, and `sa` swaps the two into order.
+
+Since every pass ends with the largest remaining elements on top of `stack_a` in order, `stack_a` is built in sorted order from the top down.
 
 #### High disorder regime
 
@@ -174,7 +181,7 @@ Using the normalized integers from .rank across two circular arrays (`stack_a` a
 
 For low disorder, each of the $n$ elements are limited to $O(n)$ circular rotations in aligning the target slot, in addition to $O(1)$ pushes. The total operations are thus bounded to $O(n^2)$, which scale down toward $\Omega(n)$ when the data is almost sorted.
 
-For medium disorder, the window holds $O(\sqrt{n})$ ranks. In phase 1, every element is pushed once ($n$ pushes plus at most $n$ `rb`). An element is rotated past with `ra` only while its rank is outside the window, and the window advances with every push, so on average about $O(\sqrt{n})$ rotations happen between pushes, giving $O(n\sqrt{n})$ moves. In phase 2, because `stack_b` is ordered in bands of about $\sqrt{n}$ ranks, the next maximum is on average $O(\sqrt{n})$ rotations from the top, giving another $O(n\sqrt{n})$. The total operation count is therefore on average $O(n \sqrt{n})$.
+For medium disorder, the window holds $O(\sqrt{n})$ ranks. In phase 1, every element is pushed once ($n$ pushes plus at most $n$ `rb`). An element is rotated past with `ra` only while its rank is outside the window, and the window advances with every push, so on average about $O(\sqrt{n})$ rotations happen between pushes, giving $O(n\sqrt{n})$ moves. In phase 2, because `stack_b` is ordered in bands of about $\sqrt{n}$ ranks, the next maximum is on average $O(\sqrt{n})$ rotations from the top, giving another $O(n\sqrt{n})$. Pushing max − 1 first is only chosen when it needs fewer rotations than max, and adds at most one `sa` per pair of elements ($\le n/2$ moves), so it does not change the bound. The total operation count is therefore on average $O(n \sqrt{n})$.
 
 For high disorder, $\lceil \log_2 n \rceil$ bit passes are executed. For each pass, a maximum of $n$ plus $n$ moves. This results in a strict upper of $2n\lceil \log_2 n \rceil \in O(n \log n)$ operations.
 

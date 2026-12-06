@@ -74,7 +74,7 @@ static void	ft_sort_three(t_data *data)
  *
  * @param data  The data of the entire program.
  */
-static void	ft_sort_small(t_data *data)
+void	ft_sort_small(t_data *data)
 {
 	if (data->stack_a->size == 2)
 	{

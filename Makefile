@@ -15,6 +15,7 @@ SRCS		= \
 			ft_algo_shortcut.c \
 			ft_algo_simple.c \
 			ft_algo_utils.c \
+			ft_algo_utils2.c \
 			ft_bench.c \
 			ft_disorder.c \
 			ft_error.c \
