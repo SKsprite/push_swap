@@ -1,87 +1,86 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_ops_swap.c                                      :+:      :+:    :+:   */
+/*   ft_ops_rotate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 12:04:05 by stkoh             #+#    #+#             */
-/*   Updated: 2026/11/29 20:08:34 by jayam            ###   ########.fr       */
+/*   Created: 2026/12/01 13:31:29 by jayam             #+#    #+#             */
+/*   Updated: 2026/12/06 12:23:52 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
- * @brief Swaps the top two elements of a stack.
+ * @brief Rotates a stack up by one: the top element becomes the bottom.
  *
- * Does nothing if the stack has fewer than 2 elements.
+ * Copies the top element into the free slot after the bottom, then
+ * advances head. Does nothing if the stack has fewer than 2 elements.
  *
- * @param stack  The stack to swap.
+ * @param stack  The stack to rotate.
  */
-static void	ft_swap(t_stack *stack)
+static void	ft_rotate(t_stack *stack)
 {
-	t_element	tmp;
-
 	if (!stack || stack->size < 2)
 		return ;
-	tmp = stack->values[stack->head];
-	stack->values[stack->head] = stack->values[(stack->head + 1) % stack->cap];
-	stack->values[(stack->head + 1) % stack->cap] = tmp;
+	stack->values[(stack->head + stack->size) % stack->cap] = stack
+		->values[stack->head];
+	stack->head = (stack->head + 1) % stack->cap;
 }
 
 /**
- * @brief sa: swaps the top two elements of stack a.
+ * @brief ra: rotates stack a up by one.
  *
  * Does nothing if stack a has fewer than 2 elements. Updates the
- * operation counters and prints "sa".
+ * operation counters and prints "ra".
  *
  * @param data  The data of the entire program.
  */
-void	ft_sa(t_data *data)
+void	ft_ra(t_data *data)
 {
 	if (!data || !data->stack_a || data->stack_a->size < 2)
 		return ;
-	ft_swap(data->stack_a);
+	ft_rotate(data->stack_a);
 	data->cfg->total_count += 1;
-	data->cfg->sa_count += 1;
-	write(1, "sa\n", 3);
+	data->cfg->ra_count += 1;
+	write(1, "ra\n", 3);
 }
 
 /**
- * @brief sb: swaps the top two elements of stack b.
+ * @brief rb: rotates stack b up by one.
  *
  * Does nothing if stack b has fewer than 2 elements. Updates the
- * operation counters and prints "sb".
+ * operation counters and prints "rb".
  *
  * @param data  The data of the entire program.
  */
-void	ft_sb(t_data *data)
+void	ft_rb(t_data *data)
 {
 	if (!data || !data->stack_b || data->stack_b->size < 2)
 		return ;
-	ft_swap(data->stack_b);
+	ft_rotate(data->stack_b);
 	data->cfg->total_count += 1;
-	data->cfg->sb_count += 1;
-	write(1, "sb\n", 3);
+	data->cfg->rb_count += 1;
+	write(1, "rb\n", 3);
 }
 
 /**
- * @brief ss: swaps the top two elements of both stacks.
+ * @brief rr: rotates both stacks up by one.
  *
- * Counted and printed as a single "ss" operation. Does nothing if
+ * Counted and printed as a single "rr" operation. Does nothing if
  * neither stack has at least 2 elements.
  *
  * @param data  The data of the entire program.
  */
-void	ft_ss(t_data *data)
+void	ft_rr(t_data *data)
 {
 	if (!data || !data->stack_a || !data->stack_b
 		|| (data->stack_a->size < 2 && data->stack_b->size < 2))
 		return ;
-	ft_swap(data->stack_a);
-	ft_swap(data->stack_b);
+	ft_rotate(data->stack_a);
+	ft_rotate(data->stack_b);
 	data->cfg->total_count += 1;
-	data->cfg->ss_count += 1;
-	write(1, "ss\n", 3);
+	data->cfg->rr_count += 1;
+	write(1, "rr\n", 3);
 }

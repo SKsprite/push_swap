@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parse_arg.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stkoh <stkoh@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:45:22 by stkoh             #+#    #+#             */
-/*   Updated: 2026/12/05 18:09:58 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:24:00 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Get the length of the token starting at str (up to a space or '\0').

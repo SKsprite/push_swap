@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:26:19 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/04 21:26:27 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:13 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Finds where a rank should be inserted into stack b.

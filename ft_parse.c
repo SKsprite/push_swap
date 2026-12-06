@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:54:09 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 18:02:15 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:24:04 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Checks whether a token matches a flag exactly.

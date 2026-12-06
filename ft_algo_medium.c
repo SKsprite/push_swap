@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:17:21 by stkoh             #+#    #+#             */
-/*   Updated: 2026/12/05 12:06:09 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:22:58 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Integer square root, rounded up.

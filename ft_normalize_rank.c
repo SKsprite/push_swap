@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_normalize_rank.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stkoh <stkoh@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:17:21 by stkoh             #+#    #+#             */
-/*   Updated: 2026/11/26 16:18:23 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:39 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Assigns each element in stack a its rank among all inputs.

@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:20:23 by stkoh             #+#    #+#             */
-/*   Updated: 2026/12/05 20:05:01 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:17 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Gets the rank of the element at a position from the top of a stack.

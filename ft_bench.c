@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:10:56 by jayam             #+#    #+#             */
-/*   Updated: 2026/11/29 13:56:06 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:21 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Prints the disorder as a percentage with two decimals to stderr.

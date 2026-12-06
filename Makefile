@@ -9,23 +9,23 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 RM			= rm -f
 
 SRCS		= \
-			ft_main.c \
-			algo/ft_algo_complex.c \
-			algo/ft_algo_medium.c \
-			algo/ft_algo_simple.c \
-			algo/ft_algo_shortcut.c \
-			algo/ft_algo_utils.c \
-			ops/ft_ops_push.c \
-			ops/ft_ops_revrotate.c \
-			ops/ft_ops_rotate.c \
-			ops/ft_ops_swap.c \
-			parse/ft_bench.c \
-			parse/ft_error.c \
-			parse/ft_initialize.c \
-			parse/ft_normalize_rank.c \
-			parse/ft_parse_arg.c \
-			parse/ft_parse.c \
+			main.c \
+			ft_algo_complex.c \
+			ft_algo_medium.c \
+			ft_algo_shortcut.c \
+			ft_algo_simple.c \
+			ft_algo_utils.c \
+			ft_bench.c \
 			ft_disorder.c \
+			ft_error.c \
+			ft_initialize.c \
+			ft_normalize_rank.c \
+			ft_ops_push.c \
+			ft_ops_revrotate.c \
+			ft_ops_rotate.c \
+			ft_ops_swap.c \
+			ft_parse_arg.c \
+			ft_parse.c \
 			ft_sort.c \
 			ft_utils.c
 

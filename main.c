@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_main.c                                          :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 19:41:39 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:25:30 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,18 +42,19 @@ int	main(int argc, char *argv[])
 
 // CHECKLIST
 // [] Clean up README
-// [x] Remove outline in main
-
-// [x] Check valgrind
-// [x] Check program with provided checkers
-// [x] Test program for edge cases
-
-// [x] Norminette
 // [] Project requirements are met
-// [x] Code compiles
-// [x] Program meets benchmark margins in all scenarios
+// 	[] Able to accept "+" signs in front of digits
+// 	[] When list is sorted, program does not sort again
+// 	[] For a small number of elements, adaptive - complex is
+//		use lesser operations than forced simple or medium
+// 	[] Program meets benchmark margins in all scenarios
 
-// [] Take files out of folders and put into root directory
-// [] Push code to git repo
+// [x] Take files out of folders and put into root directory
+// [x] Code compiles with Makefile (and no relinking)
+// [x] Norminette
+// [] Final check with provided checker
+// [] Final valgrind check
+
+// [] Push code to git repo on intra
 // [] Redownload from git repo to ensure code has been pushed correctly
 // [] Recompile program to ensure it works

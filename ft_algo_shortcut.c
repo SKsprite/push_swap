@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_algo_shortcut.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stkoh <stkoh@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:28:48 by stkoh             #+#    #+#             */
-/*   Updated: 2026/12/05 19:30:11 by stkoh            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:06 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Checks whether a stack is sorted up to a rotation.

@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:30:04 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/01 13:34:59 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:44 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Moves the top element of src onto the top of dst.

@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:08:19 by stkoh             #+#    #+#             */
-/*   Updated: 2026/11/27 14:35:50 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:35 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Creates the stack and initialise the data

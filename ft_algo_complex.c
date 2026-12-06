@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:48:57 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/05 20:32:03 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:22:48 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Checks whether a stack is in ascending order from the top.

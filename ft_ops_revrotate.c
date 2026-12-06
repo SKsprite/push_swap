@@ -6,11 +6,11 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:39:25 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/01 15:23:10 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:48 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 /**
  * @brief Rotates a stack down by one: the bottom element becomes the top.
