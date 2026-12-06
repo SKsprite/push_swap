@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/06 13:42:49 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 14:00:11 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
  */
 int	main(int argc, char *argv[])
 {
-	t_data		*data;
+	t_data	*data;
 
 	if (argc == 1)
 		return (0);
@@ -43,8 +43,8 @@ int	main(int argc, char *argv[])
 // CHECKLIST
 // [x] Clean up README
 // [] Project requirements are met
-// 	[] Able to accept "+" signs in front of digits
-// 	[] When list is sorted, program does not sort again
+// 	[x] Able to accept "+" signs in front of digits
+// 	[x] When list is sorted, program does not sort again
 // 	[] For a small number of elements, adaptive - complex is
 //		use lesser operations than forced simple or medium
 // 	[] Program meets benchmark margins in all scenarios
