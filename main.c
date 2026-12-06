@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/06 14:00:11 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 18:36:36 by stkoh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,22 +39,3 @@ int	main(int argc, char *argv[])
 	free_data(data);
 	return (0);
 }
-
-// CHECKLIST
-// [x] Clean up README
-// [] Project requirements are met
-// 	[x] Able to accept "+" signs in front of digits
-// 	[x] When list is sorted, program does not sort again
-// 	[] For a small number of elements, adaptive - complex is
-//		use lesser operations than forced simple or medium
-// 	[] Program meets benchmark margins in all scenarios
-
-// [x] Take files out of folders and put into root directory
-// [x] Code compiles with Makefile (and no relinking)
-// [x] Norminette
-// [] Final check with provided checker
-// [] Final valgrind check
-
-// [] Push code to git repo on intra
-// [] Redownload from git repo to ensure code has been pushed correctly
-// [] Recompile program to ensure it works
