@@ -73,9 +73,9 @@ The program prints the list of operations on standard output, one per line. On i
 
 Claude was used for the following tasks:
 
-- Testing Functionality of the program
+- Testing functionality of the program
 - Assistance with debugging some edge cases and pointing out bugs found while testing
--- ranks not being assigned, stack head not set after parsing, an uninitialised variable in the medium algorithm,valgrind error due to wrong function call
+-- ranks not being assigned, stack head not set after parsing, an uninitialised variable in the medium algorithm, valgrind error due to wrong function call
 - Explanation of the medium algorithm and how to optimise it (sliding-window approach, chunk size tuning)
 - Edits for README (usage, medium algorithm sections)
 
@@ -85,7 +85,7 @@ Gemini was used for the following tasks:
 - Evaluation on ideas of current project outline
 - Differences between command-line arguments and standard input for passing arguments
 - Explanation for split/multi-argument parsing
-- Considerations to make during validation (Incremental vs Batch)
+- Considerations to make during validation (incremental vs batch)
 - Configuration of data structures used
 - Improvements for functions that handle flag parsing
 - Improvements for function that computes disorder
@@ -106,7 +106,7 @@ Factors taken into account for choosing an algorithm:
 
 ### Simple algorithm
 
-For the simple algorithm sorting strategy, insertion sort adaptation was implemented. Apart from manageable implementation complexity for circular arrays, it also has good low-disorder adaptivity. For input sequence that has pre-existing order, the adaptation requires a lower operation count and scales down to O(n) moves.
+For the simple algorithm sorting strategy, an adaptation of insertion sort was implemented. Apart from manageable implementation complexity for circular arrays, it also has good low-disorder adaptivity. For input sequences with pre-existing order, the adaptation requires a lower operation count and scales down to O(n) moves. Selection sort and min/max extraction methods are non-adaptive to disorder, with the same number of rotations even on near sorted inputs. Bubble sort incurs excessive full-stack rotation passes. Hence, the choice of insertion sort over the other options.
 
 ### Medium algorithm
 
@@ -116,7 +116,7 @@ On random inputs (20 runs each), this reduced the average operation count from a
 
 ### Complex algorithm
 
-For the complex algorithm sorting strategy, radix sort adaptation (Least Significant Digit (LSD)) was implemented. It meets the benchmark thresholds reliably and could be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner.
+For the complex algorithm sorting strategy, an adaptation of bitwise radix sort (Least Significant Digit (LSD)) operating on normalized ranks (0...n - 1) was implemented. It meets the benchmark thresholds reliably and can be implemented cleanly. LSD was chosen over Most Significant Digit (MSD) as sorting from the rightmost bit allows functions to be written in a compact manner. It is deterministic compared to a (naive) quick sort adaptation which could degrade toward O(n^2) without median pivot selection. There is also an absence of heavy rotation. Heap sort has random-access mismatch while merge sort has two-way boundary alignment rotations on circular arrays. Additionally, local early-exit checks were included and an O(1) small-stack base case (for less than or exactly 5 elements) eliminates unnecessary bit passes for small or partially ordered inputs while maintaining the O(n log n) upper bound.
 
 ### Custom adaptive algorithm (learner's design)
 
@@ -134,7 +134,14 @@ When the disorder reaches 0.5 and more, existing order in the stack cannot be su
 
 #### Low disorder regime
 
-Insertion sort iteratively inserts each element from the unsorted list into the correct position of a sorted list. The adaptation utilizes two separate circular arrays in `t_data`, one circular array (`stack_a`) functions as the unsorted list while the other (`stack_b`) functions as the sorted list. The top of `stack_a` is compared with the elements in `stack_b` before being placed in the correct position.
+Using two circular arrays (`stack_a` as the unsorted data and `stack_b` as the circularly descending sorted list), the technique can be described in four steps:
+
+1. The simple algorithm is not executed at all, if `stack_a` has fewer than 2 elements, and returns immediately.
+2. The first element from `stack_a` is pushed into `stack_b` using `pb` to set an initial reference element.
+3. While `stack_a` still contains elements, inspect the top rank (assigning it as the key) of `stack_a` and insert it into the correct position in `stack_b`:
+	- `stack_b` is scanned for the pair that meet the condition `curr_rank > key > next_rank`.
+	- Rotating `stack_b` using `rb` or `rrb`, depending which is the shorter circular path, to bring the target slot to head and inserting the key with `pb`.
+4. After rotating `stack_b`'s maximum rank to head, all elements are pushed back to `stack_a` using `pa`, which reverses the descending order in `stack_b` into ascending order in `stack_a`.
 
 #### Medium disorder regime
 
@@ -152,7 +159,14 @@ Smaller ranks therefore collect near the bottom of `stack_b` and larger ranks ne
 
 #### High disorder regime
 
-Radix sort (LSD) starts sorting from the least significant digit of input elements. The process is repeated until all digits of the input elements have been sorted. The adaptation uses one circular array `stack_a` to hold the input elements, and the other circular array `stack_b` to sort a specific digit.
+Using the normalized integers from .rank across two circular arrays (`stack_a` as the active input buffer and `stack_b` as the 0-bit bucket), the technique can be described in four steps:
+
+1. The complex algorithm is not executed at all, if `stack_a` has fewer than 2 elements or is already sorted, and returns immediately. If there are 5 or fewer elements, it is sorted directly via an O(1) base case to avoid any unnecessary bit passes.
+2. The maximum number of bits is determined from the largest normalized rank (size - 1) by shifting right until zero.
+3. For each bit position from 0 (the least significant) until max_bits - 1, the size is snapshot before the loop (as `pb` reduces `stack_a`'s size during the pass) and each top rank is inspected using (top_rank >> bit) & 1:
+	- If bit is 0, element is pushed to `stack_b` using `pb`.
+	- If bit is 1, element is kept in `stack_a` and rotated to the bottom using `ra`.
+4. After all elements have been inspected, all 0-bit elements are pushed to the top of `stack_a` using `pa`, and the algorithm would terminate early if `stack_a` has been sorted (both mid-pass and between passes once `stack_b` is empty) before max_bits is reached.
 
 ### Brief complexity argument (upper bounds) for time and space
 
@@ -161,7 +175,6 @@ Radix sort (LSD) starts sorting from the least significant digit of input elemen
 For low disorder, each of the $n$ elements are limited to $O(n)$ circular rotations in aligning the target slot, in addition to $O(1)$ pushes. The total operations are thus bounded to $O(n^2)$, which scale down toward $\Omega(n)$ when the data is almost sorted.
 
 For medium disorder, the window holds $O(\sqrt{n})$ ranks. In phase 1, every element is pushed once ($n$ pushes plus at most $n$ `rb`). An element is rotated past with `ra` only while its rank is outside the window, and the window advances with every push, so on average about $O(\sqrt{n})$ rotations happen between pushes, giving $O(n\sqrt{n})$ moves. In phase 2, because `stack_b` is ordered in bands of about $\sqrt{n}$ ranks, the next maximum is on average $O(\sqrt{n})$ rotations from the top, giving another $O(n\sqrt{n})$. The total operation count is therefore on average $O(n \sqrt{n})$.
-
 
 For high disorder, $\lceil \log_2 n \rceil$ bit passes are executed. For each pass, a maximum of $n$ plus $n$ moves. This results in a strict upper of $2n\lceil \log_2 n \rceil \in O(n \log n)$ operations.
 
@@ -186,7 +199,7 @@ The circular stacks have fixed buffers of capacity allocated, $n$, consuming $2n
 	- Bench flag can be stated multiple times.
 	- When multiple different strategy selector flags are stated, the final strategy selector flag will be taken as the strategy selected.
 - Already sorted input produces no operations, and input that is sorted but rotated is fixed with rotations only.
-- `--bench` reports the disorder, the strategy used, the total operation count and the count of each operation.
+- `--bench` reports the disorder, strategy used, total operation count and count of each operation.
 
 ## Authors' contributions
 

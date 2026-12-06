@@ -6,7 +6,7 @@
 /*   By: jayam <jayam@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:50:49 by jayam             #+#    #+#             */
-/*   Updated: 2026/12/06 12:25:30 by jayam            ###   ########.fr       */
+/*   Updated: 2026/12/06 13:42:49 by jayam            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	main(int argc, char *argv[])
 }
 
 // CHECKLIST
-// [] Clean up README
+// [x] Clean up README
 // [] Project requirements are met
 // 	[] Able to accept "+" signs in front of digits
 // 	[] When list is sorted, program does not sort again
